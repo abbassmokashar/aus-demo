@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="A standalone AUS homepage concept inspired by the supplied website uplift design.">
+  <title>AUS Website Uplift Concept</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --navy:#10213f;
+      --red:#830000;
+      --bright-red:#d2000d;
+      --sky:#549cbe;
+      --paper:#f0f2f4;
+      --white:#fff;
+      --ink:#10213f;
+      --line:rgba(16,33,63,.22);
+      --serif:"Playfair Display",Georgia,serif;
+      --sans:"Inter",Arial,sans-serif;
+      --ease:cubic-bezier(.22,1,.36,1);
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--white);color:var(--ink);font-family:var(--sans);overflow-x:hidden}
+    body.menu-open{overflow:hidden}
+    img{display:block;max-width:100%}
+    a{color:inherit;text-decoration:none}
+    button,input{font:inherit}
+    .shell{width:min(1260px,calc(100% - 64px));margin-inline:auto}
+
+    .site-header{position:relative;z-index:40;height:90px;background:var(--red);color:#fff;display:flex;align-items:center;padding:0 clamp(22px,3vw,48px);gap:18px}
+    .brand{flex:0 0 auto;width:122px}
+    .brand img{width:100%}
+    .main-nav{display:flex;align-items:center;gap:0;margin-left:auto}
+    .main-nav a{font-size:12px;font-weight:600;white-space:nowrap;padding:8px 10px;border-right:1px solid rgba(255,255,255,.45);border-radius:8px;transition:background .2s,color .2s}
+    .main-nav a:hover,.main-nav a:focus-visible{background:rgba(255,255,255,.14);color:#fff;outline:none}
+    .main-nav a:last-child{border-right:0}
+    .header-actions{display:flex;align-items:center;gap:9px;flex:0 0 auto}
+    .site-search{position:relative;width:180px;flex:0 0 180px}
+    .ask-aus{width:100%;height:40px;border:1px solid rgba(16,33,63,.12);border-radius:99px;background:#fff;color:var(--navy);font-size:12px;font-weight:600;padding:0 42px 0 17px;outline:none;transition:border-color .2s,box-shadow .2s}
+    .ask-aus:focus{border-color:var(--sky);box-shadow:0 0 0 3px rgba(84,156,190,.22)}
+    .search-btn{position:absolute;right:5px;top:5px;width:30px;height:30px;border:0;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;cursor:pointer}
+    .search-btn svg{width:14px;height:14px}
+    .search-results{position:absolute;z-index:60;top:48px;right:0;width:280px;padding:8px;border-radius:14px;background:#fff;color:var(--navy);box-shadow:0 18px 50px rgba(8,20,43,.22)}
+    .search-results[hidden]{display:none}
+    .search-results a{display:block;padding:10px 12px;border-radius:9px;font-size:12px;font-weight:700}
+    .search-results a:hover{background:var(--paper)}
+    .search-empty{padding:10px 12px;font-size:12px;color:#68769b}
+    .apply-btn{display:inline-flex;align-items:center;gap:7px;padding:11px 17px;border-radius:99px;background:var(--bright-red);font-weight:800;font-size:12px;white-space:nowrap}
+    .menu-btn{display:inline-flex;align-items:center;gap:12px;border:0;background:none;color:#fff;cursor:pointer;padding:10px}
+    .menu-lines,.menu-lines::before,.menu-lines::after{display:block;width:25px;height:2px;background:#fff;content:"";position:relative}
+    .menu-lines::before{position:absolute;top:-7px}.menu-lines::after{position:absolute;top:7px}
+
+    .mobile-panel{position:fixed;z-index:100;inset:0 0 0 auto;width:min(480px,100%);padding:30px 26px 36px;background:var(--navy);color:#fff;transform:translateX(100%);transition:transform .5s var(--ease);box-shadow:-30px 0 80px rgba(0,0,0,.28);overflow-y:auto}
+    .mobile-panel.open{transform:none}
+    .panel-brand{display:block;width:145px;margin:2px 0 34px}.panel-brand img{width:100%}
+    .mobile-panel nav{display:grid;gap:8px}
+    .menu-group{padding:0 15px;border:1px solid rgba(255,255,255,.1);border-radius:13px;background:rgba(255,255,255,.035);transition:.25s}
+    .menu-group[open]{border-color:rgba(210,0,13,.58);background:rgba(255,255,255,.06)}
+    .menu-group summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:13px 0;font-size:15px;font-weight:750;cursor:pointer;transition:color .2s}
+    .menu-group summary:hover,.menu-group summary:focus-visible{color:#ff7f87;outline:none}
+    .menu-group summary::-webkit-details-marker{display:none}.menu-group summary::after{content:'+';font-size:22px;font-weight:400}.menu-group[open] summary::after{content:'−'}
+    .menu-sub{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px;padding:0 0 15px}
+    .mobile-panel .menu-sub a{padding:7px 0;border:0;font-size:12px;line-height:1.35;font-weight:600;color:rgba(255,255,255,.8)}
+    .mobile-panel .menu-sub a:hover{color:#fff}
+    .panel-close{position:absolute;right:26px;top:24px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;font-size:26px;cursor:pointer}
+
+    .hero{position:relative;min-height:680px;display:grid;align-items:center;background:#ddecf4;overflow:hidden}
+    .hero-bg{position:absolute;inset:0}
+    .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center}
+    .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(224,241,251,.96) 0%,rgba(224,241,251,.75) 31%,rgba(224,241,251,.08) 58%,transparent 76%)}
+    .hero-content{position:relative;z-index:2;padding:60px 0 80px;max-width:560px}
+    .hero h1{margin:0;color:var(--red);font-size:clamp(48px,4.7vw,70px);line-height:1;letter-spacing:-.05em;font-weight:800}
+    .hero h1 em{font-family:var(--serif);font-weight:500;letter-spacing:-.035em}
+    .hero-lead{display:flex;gap:16px;align-items:flex-start;margin:24px 0 34px;padding-left:16px;border-left:3px solid var(--bright-red);max-width:430px;font-size:17px;line-height:1.4;font-weight:500}
+    .hero-lead strong{font-weight:800}
+    .hero-actions{display:flex;gap:22px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:172px;padding:13px 20px;border:2px solid var(--navy);border-radius:99px;font-size:14px;font-weight:800;transition:.25s transform,.25s background,.25s color}
+    .btn:hover{transform:translateY(-3px)}
+    .btn-primary{background:var(--navy);color:#fff}.btn-secondary{background:rgba(255,255,255,.42)}
+    .location-mark{position:absolute;z-index:3;left:clamp(32px,7.5vw,120px);bottom:38px;width:220px}
+
+    .section{padding:clamp(64px,7vw,96px) 0}
+    .section-title{display:flex;align-items:center;gap:16px;margin:0;color:var(--red);font-size:clamp(34px,3.6vw,52px);line-height:1;font-weight:800;letter-spacing:-.035em;text-transform:uppercase}
+    .section-title::before{content:"";width:24px;height:24px;background:var(--red);border-radius:0 0 0 10px;flex:none}
+    .section-title em{font-family:var(--serif);font-weight:500;text-transform:none;color:var(--navy)}
+    .section-rule{height:2px;background:var(--red);margin:30px 0 52px}
+
+    .difference-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+    .difference-card{position:relative;text-align:center;padding:8px clamp(18px,2.5vw,36px) 6px;min-height:300px}
+    .difference-card:not(:last-child){border-right:1px solid var(--line)}
+    .difference-icon{position:relative;height:150px;display:grid;place-items:center;margin-bottom:18px}
+    .difference-icon .icon-svg{width:170px;height:170px;overflow:visible;transform:scale(1.42);transition:transform .45s var(--ease)}
+    .difference-card:nth-child(1) .icon-svg .cls-1,.difference-card:nth-child(2) .icon-svg .cls-1,.difference-card:nth-child(3) .icon-svg .cls-1{fill:#10213f}
+    .difference-card:nth-child(1) .icon-svg .cls-2,.difference-card:nth-child(3) .icon-svg .cls-2{fill:#830000}
+    .difference-card:nth-child(2) .icon-svg .cls-2,.difference-card:nth-child(4) .icon-svg .cls-2{fill:#10213f}
+    .difference-card:nth-child(2) .icon-svg .cls-3,.difference-card:nth-child(4) .icon-svg .cls-3{fill:#830000}
+    .difference-card:nth-child(4) .icon-svg .cls-1{fill:none}
+    .difference-card:hover .difference-icon .icon-svg{transform:scale(1.5)}
+    .difference-card:nth-child(1) .icon-svg>path:first-of-type{transform-box:view-box;transform-origin:center;animation:communityOrbit 8s linear infinite}
+    .difference-card:nth-child(2) .icon-svg>g:first-of-type{transform-box:fill-box;transform-origin:center bottom;animation:expertiseRise 3.2s ease-in-out infinite}
+    .difference-card:nth-child(3) .icon-svg>path:first-of-type{transform-box:view-box;transform-origin:center;animation:admissionArrow 2.6s ease-in-out infinite}
+    .difference-card:nth-child(4) .icon-svg>path:nth-of-type(2){transform-box:fill-box;transform-origin:center;animation:learningCap 3s ease-in-out infinite}
+    .difference-card h3{margin:0 0 14px;font-size:22px;line-height:1.05}
+    .difference-card p{margin:0 auto;max-width:220px;color:#344362;font-size:14px;line-height:1.5}
+    @keyframes communityOrbit{to{transform:rotate(360deg)}}
+    @keyframes expertiseRise{0%,100%{transform:scaleY(.86)}50%{transform:scaleY(1)}}
+    @keyframes admissionArrow{0%,100%{transform:translateX(-8px)}50%{transform:translateX(9px)}}
+    @keyframes learningCap{0%,100%{transform:translateY(7px) rotate(-1deg)}50%{transform:translateY(-9px) rotate(1deg)}}
+
+    .path-intro{margin:0 0 42px 44px;max-width:680px;font-size:23px;line-height:1.42;color:#293c72}
+    .path-layout{display:grid;grid-template-columns:1fr .95fr;gap:58px;align-items:center}
+    .path-list{position:relative;display:grid;align-content:center;gap:0;padding-left:58px}
+    .path-list::before{content:"";position:absolute;left:58px;top:33px;bottom:33px;width:4px;border-radius:9px;background:var(--navy)}
+    .path-item{position:relative;padding:20px 0 20px 46px;color:var(--red);font-size:22px;font-weight:800;text-transform:uppercase;z-index:2}
+    .path-item::after{content:"";position:absolute;left:-10px;top:50%;width:20px;height:20px;border:5px solid var(--bright-red);background:#fff;border-radius:50%;transform:translateY(-50%)}
+    .path-image{height:410px;max-height:410px;border-radius:28px;overflow:hidden}
+    .path-image img{width:100%;height:100%;object-fit:cover}
+    .path-cta{margin:38px 0 0 78px;width:320px}
+    .degree-row{position:relative;display:block;transition:transform .25s,color .25s}
+    .degree-row:hover,.degree-row:focus-within{color:#a5000a;transform:translateX(5px)}
+    .path-card-head{display:flex;align-items:center;justify-content:space-between;gap:14px}
+    .degree-toggle{display:none;width:36px;height:36px;flex:0 0 36px;border:1px solid rgba(16,33,63,.18);border-radius:50%;background:#fff;color:var(--navy);font-size:21px;line-height:1;cursor:pointer}
+    .degree-programs{position:absolute;z-index:20;left:calc(100% + 28px);top:50%;width:380px;padding:18px 20px;border-radius:20px;background:rgba(16,33,63,.96);box-shadow:0 24px 60px rgba(16,33,63,.25);opacity:0;visibility:hidden;transform:translate(22px,-50%);transition:.34s var(--ease);text-transform:none;backdrop-filter:blur(12px)}
+    .degree-row:hover .degree-programs,.degree-row:focus-within .degree-programs{opacity:1;visibility:visible;transform:translate(0,-50%)}
+    .degree-programs strong{display:block;padding:2px 8px 10px;color:#fff;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+    .degree-programs a{display:block;padding:7px 8px;border-top:1px solid rgba(255,255,255,.09);color:rgba(255,255,255,.78);font-size:11px;line-height:1.35;font-weight:600}
+    .degree-programs a:hover{color:#fff;background:rgba(210,0,13,.22)}
+
+    .numbers-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+    .number-card{min-height:160px;border:2px solid var(--navy);border-radius:20px;display:grid;place-content:center;text-align:center;padding:24px}
+    .number-card strong{display:block;color:var(--red);font-family:var(--serif);font-size:50px;line-height:.9;font-style:italic}
+    .number-card span{display:block;margin-top:11px;font-size:19px;line-height:1.2}
+    .rankings-row{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:46px;align-items:center;margin-top:94px}
+    .rank-badge{text-align:center}
+    .rank-badge img{height:220px;margin:auto;object-fit:contain}
+    .rank-badge p{font-size:17px;line-height:1.35}.rank-badge b{color:var(--bright-red)}
+    .qs-brand{height:240px;overflow:hidden;position:relative;background:#fff}
+    .qs-brand img{position:absolute;width:510px;max-width:none;left:50%;top:43%;transform:translate(-50%,-50%)}
+
+    .practice{position:relative;min-height:650px;background:var(--paper);overflow:hidden}
+    .practice-image{height:500px}
+    .practice-image img{width:100%;height:100%;object-fit:cover;object-position:center}
+    .practice-card{position:absolute;left:max(32px,calc((100vw - 1260px)/2));bottom:54px;width:min(540px,calc(100% - 64px));padding:42px 48px;border:2px solid var(--navy);border-radius:24px;background:#fff}
+    .practice-card h2{margin:0 0 18px;font-size:36px;line-height:1.08}.practice-card h2 em{font-family:var(--serif);font-weight:500;color:var(--bright-red)}
+    .practice-card p{margin:0;color:#68769b;font-size:15px;line-height:1.65}
+    .logo-carousel{overflow:hidden;padding:58px 0;border-top:1px solid rgba(16,33,63,.1);border-bottom:1px solid rgba(16,33,63,.1);background:#fff;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+    .logo-carousel-track{display:flex;align-items:center;gap:56px;width:max-content;animation:logoMarquee 42s linear infinite}
+    .logo-carousel:hover .logo-carousel-track{animation-play-state:paused}
+    .logo-carousel-item{width:230px;height:88px;display:grid;place-items:center;padding:10px 20px;flex:0 0 auto}
+    .logo-carousel-item img{max-width:185px;max-height:72px;filter:brightness(0) saturate(100%);opacity:.62;transition:.25s}
+    .logo-carousel-item:hover img{filter:brightness(0) saturate(100%);opacity:1;transform:scale(1.05)}
+    @keyframes logoMarquee{to{transform:translateX(-50%)}}
+
+    .mission-section{padding:100px 0 110px}
+    .mission-panel{display:grid;grid-template-columns:1fr 1fr;gap:72px;padding:70px 90px;border:3px solid var(--navy);border-radius:32px}
+    .mission-panel article{min-width:0}
+    .mission-panel h2{color:var(--red);font-size:44px;margin:0;text-transform:uppercase}
+    .mini-rule{width:100%;height:2px;background:var(--red);margin:24px 0 28px}
+    .mission-panel p{font-family:var(--serif);font-size:20px;line-height:1.65;font-style:italic;margin:0}
+    .mission-panel strong{font-weight:600}
+    .mission-logo{width:170px;margin:32px auto 0}
+
+    .site-footer{position:relative;overflow:hidden;background:var(--navy);color:#fff;padding:72px 0 26px}
+    .site-footer::before{content:'';position:absolute;right:-170px;top:-210px;width:520px;height:520px;border:110px solid rgba(131,0,0,.5);border-radius:50%}
+    .footer-main{position:relative;display:grid;grid-template-columns:1.45fr repeat(3,1fr);gap:42px;padding-bottom:48px}
+    .footer-brand img{width:178px;margin-bottom:20px}.footer-brand p{max-width:34ch;margin:0;color:rgba(255,255,255,.68);font-size:13px;line-height:1.7}
+    .footer-heading{margin:0 0 15px;color:#fff;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+    .footer-col a{display:block;padding:5px 0;color:rgba(255,255,255,.72);font-size:13px;transition:.2s}.footer-col a:hover{color:#fff;transform:translateX(3px)}
+    .footer-contact{font-style:normal;color:rgba(255,255,255,.72);font-size:13px;line-height:1.65}.footer-contact a{color:inherit}
+    .footer-socials{display:flex;gap:8px;margin-top:22px}.footer-socials a{display:grid;place-items:center;width:35px;height:35px;padding:0;border:1px solid rgba(255,255,255,.25);border-radius:50%;font-size:11px;font-weight:800}.footer-socials a:hover{background:var(--red);border-color:var(--red);transform:none}
+    .footer-socials svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8}
+    .footer-contact-row{display:flex;align-items:flex-start;gap:9px;margin:9px 0}.footer-contact-row svg{width:16px;height:16px;flex:0 0 16px;margin-top:3px;fill:none;stroke:#ff6b73;stroke-width:1.8}
+    .footer-bottom{position:relative;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;padding-top:22px;border-top:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.56);font-size:12px}
+    .footer-legal{display:flex;gap:16px;flex-wrap:wrap}.footer-legal a:hover{color:#fff}
+
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+    .reveal.visible{opacity:1;transform:none}
+
+    @media(max-width:1180px){
+      .main-nav{display:none}.site-header{height:92px}.brand{width:124px}.header-actions{margin-left:auto}
+      .difference-grid{grid-template-columns:repeat(2,1fr)}.difference-card:nth-child(2){border-right:0}.difference-card:nth-child(-n+2){border-bottom:1px solid var(--line);padding-bottom:45px;margin-bottom:35px}
+      .path-layout{grid-template-columns:1fr;gap:30px}.path-image{height:330px;order:-1}.path-list{grid-template-columns:1fr 1fr;gap:14px;padding:0}.path-list::before{display:none}.path-item{min-height:82px;padding:20px 22px;border:1px solid rgba(16,33,63,.14);border-radius:18px;background:#fff;box-shadow:0 10px 28px rgba(16,33,63,.06);display:flex;align-items:center;font-size:18px}.path-item::after{display:none}.degree-row{display:block}.degree-row:hover,.degree-row:focus-within{transform:none}.degree-toggle{display:grid;place-items:center}.degree-programs{position:relative;left:auto;top:auto;width:100%;max-height:0;margin:0;padding:0 18px;border-radius:14px;overflow:hidden;opacity:0;visibility:hidden;transform:none;box-shadow:none;transition:max-height .38s var(--ease),opacity .25s,padding .38s}.degree-row:hover .degree-programs{max-height:0;padding:0 18px;opacity:0;visibility:hidden}.degree-row.is-open .degree-programs{max-height:430px;margin-top:14px;padding:14px 18px;opacity:1;visibility:visible}.degree-row.is-open .degree-toggle{background:var(--red);border-color:var(--red);color:#fff;transform:rotate(45deg)}
+      .rankings-row{grid-template-columns:1fr 1fr}.qs-brand{grid-column:1/-1}
+    }
+    @media(max-width:760px){
+      .shell{width:min(100% - 36px,1260px)}
+      .site-header{padding:0 16px;gap:8px}.brand{width:108px}.site-search{display:none}.apply-btn{padding:10px 14px;font-size:12px}.menu-btn span:first-child{display:none}
+      .hero{min-height:auto;padding-top:0;display:block}.hero-bg{position:relative;height:57vh;min-height:430px}.hero-bg img{object-position:68% center}.hero::after{background:linear-gradient(0deg,rgba(224,241,251,1) 0%,rgba(224,241,251,.88) 28%,rgba(224,241,251,.04) 70%)}
+      .hero-content{padding:30px 0 155px;max-width:none}.hero h1{font-size:clamp(44px,13vw,68px)}.hero-lead{font-size:17px}.hero-actions{display:grid}.btn{width:100%}.location-mark{left:22px;bottom:28px;width:220px}
+      .section-title{font-size:38px;align-items:flex-start}.section-title::before{width:18px;height:18px}.section-rule{margin:28px 0 48px}
+      .difference-grid{grid-template-columns:1fr}.difference-card,.difference-card:nth-child(2){border-right:0;border-bottom:1px solid var(--line);padding:32px 16px 44px;margin:0}.difference-card:last-child{border-bottom:0}
+      .path-intro{margin:0 0 38px;font-size:19px}.path-layout{grid-template-columns:1fr}.path-list{grid-template-columns:1fr;padding:0}.path-item{min-height:72px;font-size:17px;padding:17px 18px}.path-image{height:260px;border-radius:22px;order:-1}.path-cta{margin:24px 0 0;width:100%}.degree-programs::before{display:none}
+      .numbers-grid{grid-template-columns:1fr}.number-card{min-height:160px}.rankings-row{grid-template-columns:1fr}.qs-brand{grid-column:auto}
+      .practice{min-height:790px}.practice-image{height:430px}.practice-card{left:18px;bottom:42px;width:calc(100% - 36px);padding:34px 28px}.practice-card h2{font-size:35px}
+      .mission-section{padding:72px 0}.mission-panel{grid-template-columns:1fr;gap:48px;padding:42px 28px}.mission-panel h2{font-size:34px}.mission-panel p{font-size:18px}
+      .footer-main{grid-template-columns:1fr 1fr}.footer-brand{grid-column:1/-1}
+    }
+    @media(max-width:520px){.menu-sub{grid-template-columns:1fr}.footer-main{grid-template-columns:1fr}.footer-brand{grid-column:auto}.logo-carousel{padding:42px 0}.logo-carousel-track{gap:36px}.logo-carousel-item{width:190px}}
+    @media(prefers-reduced-motion:reduce){.difference-icon *,.logo-carousel-track{animation:none!important}.difference-icon .icon-svg{transition:none}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="AUS home"><img src="https://cdn.prod.website-files.com/6a3268e6b878fd22920cd747/6a572d869feaf5c0c9629e73_AUS%20Logo%20-%20White%20text.avif" alt="AUS"></a>
+    <nav class="main-nav" aria-label="Primary navigation">
+      <a href="programs.html">Programs</a><a href="admissions.html">Admissions</a><a href="tuition-fees-scholarships.html">Tuition &amp; Scholarships</a><a href="careers-outcomes.html">Careers &amp; Outcomes</a><a href="student-life.html">Student Life</a><a href="about.html">About</a><a href="contact-us.html">Contact Us</a>
+    </nav>
+    <div class="header-actions">
+      <form class="site-search" id="siteSearch" role="search" autocomplete="off">
+        <input class="ask-aus" id="siteSearchInput" type="search" aria-label="Search the AUS website" placeholder="Search AUS">
+        <button class="search-btn" type="submit" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.6-3.6"></path></svg></button>
+        <div class="search-results" id="siteSearchResults" hidden></div>
+      </form>
+      <a class="apply-btn" href="https://study.aus.swiss/application">Apply Now <span aria-hidden="true">→</span></a>
+      <button class="menu-btn" id="menuOpen" type="button" aria-label="Open menu"><span>Menu</span><span class="menu-lines"></span></button>
+    </div>
+  </header>
+  <aside class="mobile-panel" id="mobilePanel" aria-hidden="true"><button class="panel-close" id="menuClose" type="button" aria-label="Close menu">×</button><a class="panel-brand" href="index.html" aria-label="AUS home"><img src="https://cdn.prod.website-files.com/6a3268e6b878fd22920cd747/6a572d869feaf5c0c9629e73_AUS%20Logo%20-%20White%20text.avif" alt="AUS"></a><nav>
+    <details class="menu-group"><summary>Programs</summary><div class="menu-sub"><a href="programs.html">View All Programs</a><a href="programs.html#bachelor">Bachelor’s Programs</a><a href="programs.html#master">Master’s Programs</a><a href="programs/doctorate/dba.html">Doctorate</a><a href="programs/federal-diploma.html">Swiss Federal Diploma</a><a href="find-programs.html">Find Your Program</a><a href="compare-programs.html">Compare Specializations</a></div></details>
+    <details class="menu-group"><summary>Admissions</summary><div class="menu-sub"><a href="admissions.html">Admissions Overview</a><a href="admissions/bachelors.html">Bachelor’s Admissions</a><a href="admissions/bachelors-requirements.html">Bachelor’s Requirements</a><a href="admissions/masters.html">Master’s Admissions</a><a href="admissions/masters-requirements.html">Master’s Requirements</a><a href="admissions/doctoral.html">Doctoral Admissions</a><a href="admissions/doctoral-requirements.html">Doctoral Requirements</a><a href="admissions.html#entry-requirements">Entry Requirements</a><a href="admissions.html#required-documents">Required Documents</a><a href="admissions.html#application-deadlines">Application Deadlines</a><a href="admissions/international.html">International Students</a><a href="admissions/transfer-requirements.html">Transfer Students</a></div></details>
+    <details class="menu-group"><summary>Tuition &amp; Scholarships</summary><div class="menu-sub"><a href="tuition-fees-scholarships.html">Tuition &amp; Scholarships</a><a href="cost-calculator.html">Cost Calculator</a><a href="faq.html">FAQ</a></div></details>
+    <details class="menu-group"><summary>Careers &amp; Outcomes</summary><div class="menu-sub"><a href="careers-outcomes.html#career-services">Career Services</a><a href="careers-outcomes.html#outcomes">Graduate Outcomes</a><a href="careers-outcomes.html#internships">Internships</a><a href="careers-outcomes.html#employers">Employers</a><a href="careers-outcomes.html#industry-connections">Industry Connections</a><a href="alumni-success.html#alumni">Alumni</a><a href="alumni-success.html#stories">Success Stories</a></div></details>
+    <details class="menu-group"><summary>Student Life</summary><div class="menu-sub"><a href="student-life/campus.html">Campus</a><a href="housing.html">Housing</a><a href="living-in-switzerland.html#living">Living in Switzerland</a><a href="student-activities.html">Student Activities</a></div></details>
+    <details class="menu-group"><summary>About</summary><div class="menu-sub"><a href="about.html">About AUS</a><a href="about/accreditation.html">Accreditation &amp; Recognition</a><a href="about/rankings.html">Rankings</a><a href="about/history.html">History</a><a href="about/faculty.html">Faculty</a><a href="about/meet-our-people.html">Meet Our Team</a><a href="about/governance.html">Leadership &amp; Governance</a><a href="about/policies-and-procedures.html">Policies</a><a href="about/industry-partners/ibm.html">Industry Partners</a><a href="contact-us.html">Contact Us</a></div></details>
+    <details class="menu-group"><summary>Contact Us</summary><div class="menu-sub"><a href="https://share-eu1.hsforms.com/11syZtqHyQeS44OepgqCVtQfwv24">Student Advising</a><a href="https://share-eu1.hsforms.com/11syZtqHyQeS44OepgqCVtQfwv24">Book a Call</a><a href="https://share-eu1.hsforms.com/1t_dizG4cT7-D9bCyPSDnAwfwv24">Book a Campus Visit</a></div></details>
+  </nav></aside>
+
+  <main>
+    <section class="hero">
+      <div class="hero-bg"><img src="assets/uplift-concept/bon hero banner.jpg" alt="AUS students on the Swiss Riviera"></div>
+      <div class="shell"><div class="hero-content reveal"><h1>Where <em>precision</em><br>meets ambition.</h1><p class="hero-lead">A Swiss business education shaped by <strong>practice, precision &amp; global ambition.</strong></p><div class="hero-actions"><a class="btn btn-primary" href="programs.html">Explore Programs <span>→</span></a><a class="btn btn-secondary" href="about.html">Discover AUS</a></div></div></div>
+      <img class="location-mark" src="assets/uplift-concept/LA TOUR PEILZ - LOGO.png" alt="La Tour-de-Peilz, Switzerland">
+    </section>
+
+    <section class="section" id="difference"><div class="shell"><h2 class="section-title reveal">The AUS Difference</h2><div class="section-rule"></div><div class="difference-grid">
+      <article class="difference-card reveal"><div class="difference-icon"><?xml version="1.0" encoding="UTF-8"?>
+<svg class="icon-svg" aria-hidden="true" focusable="false" id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 675 676.77">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #10213f;
+      }
+
+      .cls-2 {
+        fill: #830000;
+      }
+    </style>
+  </defs>
+  <path class="cls-1" d="M441.86,391.51c-1.13-3.8-3.43-6.95-6.83-9.37-.42-.3-1.26-.78-2.58-1.48,7.13-19.52,8.19-39.51,3.16-59.42-2.26-8.94-5.69-17.36-10.18-25.03-15.22-25.98-40.7-44.43-69.93-50.66-.21-4.64-1.8-8.59-4.71-11.72-4.05-4.36-10.06-6.4-16.07-5.45-4.51.72-8.27,2.93-11.17,6.57-2.33,2.92-3.57,6.49-3.68,10.58-10.01,2.01-20.05,5.78-29.83,11.21-22.05,12.23-38.9,31.69-47.45,54.8-8.21,22.2-8.15,46.72.17,69.08-5.46,2.56-9.16,7.39-10.15,13.3-1.24,7.38,2.32,14.84,8.86,18.58,3.92,2.24,8.33,2.85,13.09,1.79,1.86-.41,4.02-1.43,6.42-3.04,10.27,12.38,22.87,22.07,37.46,28.8,7.89,3.64,16.02,6.12,24.16,7.37,5.08.79,10.11,1.18,15.09,1.18,14.4,0,28.35-3.27,41.64-9.78,12.18-5.97,22.94-14.09,31.96-24.14.74-.82,1.72-1.95,2.96-3.38,3.73,2.57,7.72,3.73,11.88,3.47,5.35-.35,10.18-3.08,13.25-7.49,3.2-4.59,4.1-10.34,2.49-15.76ZM411.2,395.87c.55-7.21,6.58-12.71,13.67-12.71.35,0,.7.01,1.06.04,7.54.58,13.19,7.21,12.61,14.77-.58,7.56-7.18,13.25-14.72,12.67-7.54-.58-13.19-7.21-12.61-14.77ZM250.21,383.15c7.56,0,13.72,6.18,13.72,13.77s-6.15,13.77-13.72,13.77-13.72-6.18-13.72-13.77,6.15-13.77,13.72-13.77ZM268.02,397.2c.12-5.47-2.04-10.39-6.09-13.84-4.11-3.51-9.62-4.96-15.15-4-5.94-16.13-7.54-32.76-4.73-49.44,6.01-35.7,33.02-66.23,68.81-77.76,3.19-1.03,6.33-1.84,9.34-2.42,1.37,5.56,4.51,9.68,9.35,12.25,2.48,1.31,5.19,1.98,8.07,1.98s5.59-.67,8.07-1.97c4.83-2.56,7.98-6.67,9.36-12.24,3,.58,6.14,1.4,9.34,2.43,35.79,11.56,62.79,42.09,68.77,77.8,2.8,16.68,1.2,33.31-4.75,49.44-5.53-.96-11.05.49-15.16,4-4.05,3.45-6.21,8.37-6.1,13.84.09,4.07,1.44,7.82,4.03,11.14-18.68,22.66-46.17,36.18-73.57,36.18h-.03c-27.41,0-54.91-13.54-73.58-36.21,2.59-3.32,3.94-7.07,4.03-11.14ZM348.5,254.42c-2.24,2.91-5.47,4.76-9.1,5.23-3.63.46-7.23-.52-10.13-2.77-2.9-2.25-4.75-5.5-5.22-9.14-.47-3.65.51-7.26,2.75-10.16,2.24-2.91,5.47-4.76,9.1-5.23.59-.08,1.18-.11,1.76-.11,3.02,0,5.94,1,8.36,2.88,2.9,2.25,4.75,5.5,5.22,9.14.47,3.65-.51,7.26-2.75,10.16Z"/>
+  <g>
+    <path class="cls-2" d="M347.21,325.5l.13-1.2c.06-.57.12-2.58-1.4-4.29-.61-.68-1.74-1.57-3.65-1.93-1.03-1.13-2.41-1.87-4-2.14-1-.15-1.91-.15-2.64-.15-2.62,0-5.26.12-7.85.34l-4.68.42-.21.02,2.66,4.13c.44.69.99,1.36,1.6,1.95-.45,1.18-.8,2.41-1.05,3.68l-17.75-7.44-.17-.07v9.32c0,.08.18,7.45.19,7.77.42,9.12,1.81,15.79,4.5,21.63.82,1.78,1.79,3.46,2.91,5.01,7.21,9.79,17.57,14.25,18.75,14.74l1.11.44,1.13-.44c1.16-.48,11.52-4.98,18.73-14.73,1.11-1.55,2.09-3.23,2.9-5.01,2.48-5.34,3.89-11.63,4.43-19.79.08-.55.12-1.21.12-1.96l.23-16.98-15.97,6.69ZM331.68,344.47c1.2.49,2.24,1.23,3.11,2.21l.85.98.85-.98c.87-.95,1.92-1.69,3.11-2.21l17.17-7.23c.44-.18.96-.4,1.46-.61.62-.26,1.3-.54,1.6-.66-.42,8.61-1.74,14.89-4.24,20.33-.79,1.65-1.67,3.16-2.61,4.47-6.7,9.13-16.57,13.36-17.33,13.68-.76-.32-10.63-4.59-17.33-13.68-.99-1.32-1.87-2.82-2.62-4.47-2.5-5.43-3.81-11.7-4.24-20.31l20.22,8.49ZM355.92,333.69l-17.17,7.23c-1.13.47-2.13,1.12-3.07,1.96-.94-.85-1.94-1.49-3.07-1.96l-17.17-7.23c-2.31-.97-3.84-3.05-4.11-5.56v-4.65l17.19,7.23.16.07v-.17c.26-3.59,1.08-6.64,2.39-8.81l.07-.12-.12-.06c-1.05-.5-1.96-1.31-2.69-2.41,2.47-.22,4.89-.32,7.39-.32.79,0,1.52.05,2.15.15,1.24.21,2.27.96,2.68,1.94l.03.08h.08c1.4,0,2.43.35,3.05,1.04.58.65.64,1.43.64,1.73-1.37-.18-2.46-.02-2.99.44-.26.23-.4.52-.4.88,0,1.54.47,3.91,1.78,5.52l.06.07,17.23-7.27v4.6c-.23,2.49-1.8,4.63-4.11,5.6Z"/>
+    <polygon class="cls-2" points="333.5 365.03 337.83 365.03 337.83 360.28 342.58 360.28 342.58 355.95 337.83 355.95 337.83 351.19 333.5 351.19 333.5 355.95 328.74 355.95 328.74 360.28 333.5 360.28 333.5 365.03"/>
+    <polygon class="cls-2" points="336.84 332.35 335.64 328.68 334.49 332.35 330.66 332.35 333.75 334.62 332.55 338.25 335.65 335.98 338.78 338.25 337.58 334.62 340.67 332.35 336.84 332.35"/>
+  </g>
+</svg></div><h3>Global<br>Community</h3><p>A diverse, international environment that expands your perspective.</p></article>
+      <article class="difference-card reveal"><div class="difference-icon"><?xml version="1.0" encoding="UTF-8"?>
+<svg class="icon-svg" aria-hidden="true" focusable="false" id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 675 676.77">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #10213f;
+      }
+
+      .cls-2 {
+        fill: rgba(16, 33, 63, 1);
+      }
+
+      .cls-3 {
+        fill: #830000;
+      }
+    </style>
+  </defs>
+  <g>
+    <path class="cls-1" d="M395.75,302.73h-6.29" vector-effect="non-scaling-stroke"/>
+    <path class="cls-2" d="M395.75,302.73l-.02,125.99c0,.13.12.23.26.23h38.2c.1,0,.17.07.17.15h0v4.83c0,.07-.07.14-.16.14h-193.29c-.16,0-.29-.11-.29-.25v-4.76c0-.06.06-.11.13-.11h38.43c.1,0,.18-.07.18-.16v-16.96c0-.06.05-.11.12-.11h5.95c.1,0,.18.07.18.16h0v16.85c0,.11.11.2.24.2h48.26c.12,0,.21-.08.21-.18h0v-57.94c0-.11.1-.2.23-.2h6c.1,0,.18.07.18.15v58.09c0,.06.05.1.11.1h48.41c.15,0,.26-.1.26-.23l-.06-126.01h6.29Z"/>
+  </g>
+  <g>
+    <path class="cls-3" d="M404.14,252.41l.13-1.2c.06-.57.12-2.58-1.4-4.29-.61-.68-1.74-1.57-3.65-1.93-1.03-1.13-2.41-1.87-4-2.14-1-.15-1.91-.15-2.64-.15-2.62,0-5.26.12-7.85.34l-4.68.42-.21.02,2.66,4.13c.44.69.99,1.37,1.6,1.95-.45,1.17-.8,2.41-1.05,3.68l-17.75-7.44-.17-.07v9.33c0,.08.18,7.45.19,7.77.42,9.12,1.81,15.79,4.5,21.63.81,1.77,1.79,3.46,2.91,5.01,7.19,9.76,17.57,14.25,18.75,14.74l1.11.44,1.13-.44c1.16-.48,11.53-5,18.73-14.73,1.11-1.55,2.09-3.24,2.9-5.01,2.48-5.34,3.89-11.63,4.43-19.79.08-.55.12-1.21.12-1.96l.23-16.98-15.97,6.69ZM388.6,271.38c1.2.49,2.25,1.23,3.11,2.21l.85.98.85-.98c.87-.95,1.92-1.69,3.11-2.21l17.17-7.23c.44-.18.96-.4,1.46-.61.62-.26,1.3-.54,1.6-.66-.42,8.61-1.74,14.89-4.24,20.33-.79,1.65-1.67,3.16-2.61,4.47-6.7,9.13-16.57,13.36-17.33,13.68-.76-.32-10.63-4.59-17.33-13.68-.99-1.32-1.87-2.83-2.61-4.47-2.5-5.43-3.81-11.7-4.24-20.31l20.22,8.49ZM412.85,260.61l-17.17,7.23c-1.13.47-2.13,1.12-3.07,1.96-.94-.85-1.94-1.49-3.07-1.96l-17.17-7.23c-2.31-.97-3.84-3.05-4.11-5.56v-4.65l17.19,7.23.16.07v-.17c.26-3.59,1.08-6.64,2.39-8.81l.07-.12-.12-.06c-1.05-.5-1.96-1.31-2.69-2.41,2.47-.22,4.89-.32,7.39-.32.79,0,1.52.05,2.15.15,1.24.21,2.27.96,2.68,1.94l.03.08h.08c1.4,0,2.43.35,3.05,1.04.58.65.64,1.43.64,1.73-1.37-.18-2.46-.02-2.99.44-.26.23-.4.52-.4.88,0,1.54.47,3.91,1.78,5.52l.06.07,17.23-7.27v4.6c-.23,2.49-1.8,4.63-4.11,5.6Z"/>
+    <polygon class="cls-3" points="390.43 291.94 394.75 291.94 394.75 287.19 399.51 287.19 399.51 282.86 394.75 282.86 394.75 278.1 390.43 278.1 390.43 282.86 385.67 282.86 385.67 287.19 390.43 287.19 390.43 291.94"/>
+    <polygon class="cls-3" points="393.76 259.26 392.57 255.59 391.41 259.26 387.58 259.26 390.67 261.53 389.47 265.16 392.57 262.89 395.7 265.16 394.51 261.53 397.59 259.26 393.76 259.26"/>
+  </g>
+</svg></div><h3>Industry<br>Expertise</h3><p>Learn from professionals and connect with leading global companies.</p></article>
+      <article class="difference-card reveal"><div class="difference-icon"><?xml version="1.0" encoding="UTF-8"?>
+<svg class="icon-svg" aria-hidden="true" focusable="false" id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 675 676.77">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #10213f;
+      }
+
+      .cls-2 {
+        fill: #830000;
+      }
+    </style>
+  </defs>
+  <path class="cls-1" d="M372.31,338.61l-23.13,22.82-4.01-4.07s-.03-.04-.03-.06c0-.03.01-.05.03-.07l15.63-15.44c.05-.05.07-.1.07-.16,0-.07-.03-.12-.07-.16s-.1-.07-.16-.07l-138.02.33c-.13,0-.24.11-.24.25v56.49c0,.18.14.33.33.33l102.74-.23s.09.04.09.1l.03,5.92-110,.25s-.04-.02-.04-.04v-132.85s.01-.02.03-.02h109.94s.04,0,.04.04v5.97h-103.02c-.17,0-.31.13-.31.31l.12,57.15c0,.15.12.27.27.27l137.68-.32c.05,0,.09-.02.13-.05.03-.04.05-.08.06-.13,0-.05-.03-.11-.06-.13l-15.29-14.92s-.02-.05,0-.07l3.95-4.04s.09-.04.13-.01l23.1,22.54s.02.05.01.07Z"/>
+  <g>
+    <path class="cls-2" d="M443.5,315.11l.13-1.2c.06-.57.12-2.58-1.4-4.29-.61-.68-1.74-1.57-3.65-1.93-1.03-1.13-2.41-1.87-4-2.14-1-.15-1.91-.15-2.64-.15-2.62,0-5.26.12-7.85.34l-4.68.42-.21.02,2.66,4.13c.44.69.99,1.37,1.6,1.95-.45,1.18-.8,2.41-1.05,3.68l-17.75-7.44-.17-.07v9.33c0,.08.18,7.45.19,7.77.42,9.12,1.81,15.79,4.5,21.63.81,1.77,1.79,3.46,2.91,5.01,7.19,9.76,17.56,14.25,18.75,14.74l1.11.43,1.13-.44c1.16-.48,11.53-5,18.73-14.73,1.11-1.55,2.09-3.23,2.91-5.01,2.48-5.34,3.89-11.63,4.43-19.79.08-.55.12-1.21.12-1.96l.23-16.98-15.97,6.69ZM427.96,334.07c1.2.49,2.25,1.23,3.11,2.21l.85.98.85-.98c.87-.95,1.92-1.69,3.11-2.21l17.17-7.23c.46-.19.99-.41,1.5-.62.63-.26,1.27-.53,1.56-.65-.42,8.62-1.74,14.89-4.24,20.33-.79,1.65-1.66,3.16-2.61,4.47-6.7,9.13-16.57,13.36-17.33,13.68-.76-.32-10.63-4.59-17.33-13.68-.99-1.32-1.87-2.83-2.62-4.47-2.5-5.43-3.81-11.7-4.24-20.31l20.22,8.49ZM452.21,323.3l-17.17,7.23c-1.13.47-2.13,1.12-3.07,1.96-.94-.85-1.95-1.49-3.07-1.96l-17.17-7.23c-2.31-.97-3.84-3.05-4.11-5.56v-4.65l17.19,7.23.16.07v-.17c.26-3.59,1.08-6.64,2.39-8.81l.07-.12-.12-.06c-1.05-.5-1.96-1.31-2.69-2.41,2.47-.22,4.89-.32,7.39-.32.8,0,1.52.05,2.15.15,1.24.21,2.27.96,2.68,1.94l.03.08h.08c1.4,0,2.43.35,3.05,1.04.58.65.64,1.43.64,1.73-1.37-.18-2.45-.02-2.99.44-.27.23-.4.53-.4.88,0,1.54.47,3.91,1.78,5.52l.06.07,17.23-7.27v4.6c-.23,2.49-1.8,4.63-4.11,5.6Z"/>
+    <polygon class="cls-2" points="429.79 354.64 434.11 354.64 434.11 349.88 438.87 349.88 438.87 345.56 434.11 345.56 434.11 340.8 429.79 340.8 429.79 345.56 425.03 345.56 425.03 349.88 429.79 349.88 429.79 354.64"/>
+    <polygon class="cls-2" points="433.12 321.96 431.93 318.28 430.77 321.96 426.94 321.96 430.03 324.22 428.83 327.86 431.93 325.58 435.06 327.85 433.86 324.22 436.95 321.96 433.12 321.96"/>
+  </g>
+</svg></div><h3>Beyond<br>Admissions</h3><p>Visa assistance, housing guidance and support at every step of your journey to Switzerland.</p></article>
+      <article class="difference-card reveal"><div class="difference-icon"><?xml version="1.0" encoding="UTF-8"?>
+<svg class="icon-svg" aria-hidden="true" focusable="false" id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 675 676.77">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: none;
+      }
+
+      .cls-2 {
+        fill: #10213f;
+      }
+
+      .cls-3 {
+        fill: #830000;
+      }
+    </style>
+  </defs>
+  <path class="cls-1" d="M446.84,333.38h-4.51" vector-effect="non-scaling-stroke"/>
+  <path class="cls-2" d="M446.84,333.38h-4.51s0-23.89,0-23.89c0-.09-.07-.16-.16-.16-.02,0-.04,0-.06.01l-112.52,48.01c-.11.05-.24.05-.36,0l-120.07-51.01s-.06-.06-.04-.1c0-.02.02-.03.04-.04l119.88-49.61c.24-.1.5-.1.73,0l120.33,49.02c.07.03.1.11.07.18-.01.03-.04.06-.07.07l-3.09,1.33c-.13.06-.21.18-.21.33l.02,25.85ZM438.76,305.63l-109.17-44.07c-.09-.04-.2-.04-.29,0l-108.33,44.65s-.05.06-.04.1c0,.02.02.03.04.04l108.32,46.09c.07.03.15.03.22,0l109.24-46.61c.05-.02.08-.09.05-.14-.01-.02-.03-.04-.05-.05Z"/>
+  <rect class="cls-2" x="202.92" y="415.54" width="252.78" height="4.71" rx=".56" ry=".56"/>
+  <g>
+    <path class="cls-3" d="M456.11,340.01l.13-1.2c.06-.57.12-2.58-1.4-4.29-.61-.68-1.74-1.57-3.65-1.93-1.03-1.13-2.41-1.87-4-2.14-1-.16-1.91-.16-2.64-.16-2.62,0-5.26.12-7.85.34l-4.68.42-.21.02,2.66,4.13c.44.7.99,1.37,1.6,1.95-.45,1.18-.8,2.41-1.05,3.68l-17.75-7.44-.17-.07v9.33c0,.08.18,7.45.19,7.77.42,9.12,1.81,15.79,4.5,21.63.81,1.77,1.79,3.46,2.91,5.01,7.21,9.79,17.57,14.25,18.75,14.74l1.11.44,1.13-.44c1.16-.48,11.52-4.98,18.73-14.73,1.11-1.55,2.09-3.23,2.9-5.01,2.48-5.34,3.89-11.63,4.43-19.79.08-.55.12-1.21.12-1.96l.23-16.98-15.97,6.69ZM440.57,358.97c1.2.49,2.24,1.23,3.11,2.21l.85.98.85-.98c.87-.94,1.92-1.69,3.11-2.21l17.17-7.23c.44-.18.96-.4,1.46-.61.62-.26,1.3-.54,1.6-.66-.42,8.61-1.74,14.89-4.24,20.33-.79,1.65-1.67,3.16-2.61,4.47-6.7,9.13-16.57,13.36-17.33,13.68-.76-.32-10.63-4.59-17.33-13.68-.99-1.32-1.87-2.82-2.62-4.47-2.5-5.43-3.81-11.7-4.24-20.31l20.22,8.49ZM464.82,348.2l-17.17,7.23c-1.13.47-2.13,1.12-3.07,1.96-.94-.85-1.94-1.49-3.07-1.96l-17.17-7.23c-2.27-.95-3.85-3.09-4.11-5.56v-4.65l17.19,7.23.16.07v-.17c.26-3.59,1.08-6.64,2.39-8.81l.07-.12-.12-.06c-1.05-.5-1.96-1.31-2.69-2.41,2.48-.22,4.9-.32,7.39-.32.79,0,1.52.05,2.15.15,1.24.21,2.27.96,2.68,1.94l.03.08h.08c1.4,0,2.43.35,3.05,1.04.58.65.64,1.43.64,1.73-1.37-.18-2.45-.02-2.99.44-.27.23-.4.52-.4.88,0,1.54.47,3.91,1.78,5.52l.06.07,17.23-7.27v4.6c-.23,2.49-1.8,4.63-4.11,5.6Z"/>
+    <polygon class="cls-3" points="442.4 379.54 446.72 379.54 446.72 374.78 451.48 374.78 451.48 370.46 446.72 370.46 446.72 365.7 442.4 365.7 442.4 370.46 437.64 370.46 437.64 374.78 442.4 374.78 442.4 379.54"/>
+    <polygon class="cls-3" points="445.74 346.86 444.54 343.18 443.38 346.86 439.55 346.86 442.64 349.12 441.45 352.76 444.54 350.48 447.68 352.75 446.48 349.12 449.57 346.86 445.74 346.86"/>
+  </g>
+</svg></div><h3>Practice-led<br>Learning</h3><p>Turning knowledge into real business experience.</p></article>
+    </div></div></section>
+
+    <section class="section" id="path"><div class="shell"><h2 class="section-title reveal">Find Your Path</h2><div class="section-rule"></div><p class="path-intro reveal">From undergraduate to doctoral studies, explore our Swiss-based programs in business and management.</p><div class="path-layout">
+      <div><div class="path-list reveal">
+        <div class="path-item degree-row"><div class="path-card-head"><a href="programs.html#bachelor">Bachelor’s Degree</a><button class="degree-toggle" type="button" aria-expanded="false" aria-label="Show Bachelor’s programs">+</button></div><div class="degree-programs"><strong>Bachelor’s programs</strong><a href="programs/bachelors/aviation-business-airport-operations.html">Aviation Business &amp; Airport Operations</a><a href="programs/bachelors/business-analytics-ai-applications.html">Business Analytics &amp; AI Applications</a><a href="programs/bachelors/entrepreneurship-innovation-family-business.html">Entrepreneurship, Innovation &amp; Family Business</a><a href="programs/bachelors/finance-fintech-digital-banking.html">Finance, FinTech &amp; Digital Banking</a><a href="programs/bachelors/hospitality-management.html">Hospitality Management</a><a href="programs/bachelors/international-business-trade-supply-chain.html">International Business, Trade &amp; Supply Chain</a></div></div>
+        <div class="path-item degree-row"><div class="path-card-head"><a href="programs.html#master">Master’s Degree</a><button class="degree-toggle" type="button" aria-expanded="false" aria-label="Show Master’s programs">+</button></div><div class="degree-programs"><strong>Master’s programs</strong><a href="programs/masters/ai-strategy-digital-transformation.html">AI Strategy &amp; Digital Transformation</a><a href="programs/masters/aviation-strategy-sustainability-leadership.html">Aviation Strategy, Sustainability &amp; Leadership</a><a href="programs/masters/financial-strategy-investment-fintech.html">Financial Strategy, Investment &amp; FinTech</a><a href="programs/masters/global-strategy-risk-supply-chain-leadership.html">Global Strategy, Risk &amp; Supply Chain Leadership</a><a href="programs/masters/innovation-growth-family-enterprise-leadership.html">Innovation, Growth &amp; Family Enterprise Leadership</a><a href="programs/masters/international-hospitality-management.html">International Hospitality Management</a></div></div>
+        <a class="path-item" href="programs/doctorate/dba.html">Doctorate</a><a class="path-item" href="programs/federal-diploma.html">Swiss Federal Diploma</a>
+      </div><a class="btn path-cta" href="programs.html">Explore More</a></div>
+      <div class="path-image reveal"><img src="assets/uplift-concept/Sunlit Modern Classroom Lecture.png" alt="AUS students in a modern classroom"></div>
+    </div></div></section>
+
+    <section class="section" id="numbers"><div class="shell"><h2 class="section-title reveal">AUS in <em>Numbers</em></h2><div class="section-rule"></div><div class="numbers-grid">
+      <article class="number-card reveal"><strong data-count="30" data-suffix="+">30+</strong><span>Years of Excellence</span></article><article class="number-card reveal"><strong data-count="80" data-suffix="%">80%</strong><span>Graduates in<br>related careers</span></article><article class="number-card reveal"><strong data-count="40" data-suffix="+">40+</strong><span>Nationalities<br>on campus</span></article><article class="number-card reveal"><strong data-count="20">20</strong><span>Students per Class</span></article><article class="number-card reveal"><strong data-count="7" data-prefix="1:">1:7</strong><span>Faculty-to-<br>Student Ratio</span></article><article class="number-card reveal"><strong data-count="94" data-suffix="%">94%</strong><span>Employed<br>within 6 Months</span></article>
+    </div><div class="rankings-row">
+      <article class="rank-badge reveal"><img src="https://cdn.prod.website-files.com/6a3268e6b878fd22920cd747/6aaa549701ac3c9c1e1b9a35_rank%202.png" alt="QS top 2 in Switzerland"><p>Master in Management:<br><b>Top 2 in Switzerland.</b></p></article>
+      <article class="rank-badge reveal"><img src="https://cdn.prod.website-files.com/6a3268e6b878fd22920cd747/6aaa549c9a50844e7214c1a4_rank%20200.png" alt="QS top 200 globally"><p>Master in Management:<br><b>Top 200 Globally.</b></p></article>
+      <div class="qs-brand reveal" aria-label="QS World University Rankings"><img src="assets/uplift-concept/QS WORLD RANKING.png" alt="QS World University Rankings"></div>
+    </div></div></section>
+
+    <section class="practice"><div class="practice-image"><img src="assets/uplift-concept/Sunlit Collaborative Meeting Table.png" alt="Students collaborating around a table"></div><article class="practice-card reveal"><h2>Practice-led, not <em>theory-bound.</em></h2><p>Every course is built around real organizational problems. Students leave with a portfolio of decisions they made, not just a transcript of lectures they attended, prepared to lead from day one rather than catch up.</p></article></section>
+
+    <div class="logo-carousel" id="recognition-carousel" aria-label="AUS accreditations, memberships and industry recognition"><div class="logo-carousel-track">
+      <div class="logo-carousel-item"><img src="https://cdn.prod.website-files.com/6a3268e6b878fd22920cd747/6a572d869feaf5c0c9629e79_698275eb6f621e22c0ea62fc_Clip%20path%20group%20(1)%201.svg" alt="IACBE"></div><div class="logo-carousel-item"><img src="https://cdn.prod.website-files.com/6a3268e6b878fd22920cd747/6a572d869feaf5c0c9629e7d_697cf79ce10c6540765924cd_Clip%20path%20group%201.svg" alt="Recognition body"></div><div class="logo-carousel-item"><img src="https://cdn.prod.website-files.com/6a3268e6b878fd22920cd747/6a572d869feaf5c0c9629e7c_698275bd119470d073f42434_Clip%20path%20group%20(2)%201.svg" alt="EUA"></div><div class="logo-carousel-item"><img src="https://cdn.prod.website-files.com/6a3268e6b878fd22920cd747/6a572d869feaf5c0c9629e78_697cf79cc3d5271cd7269eeb_Group%201.svg" alt="QS"></div><div class="logo-carousel-item"><img src="https://cdn.prod.website-files.com/6a3268e6b878fd22920cd747/6a95670fe06b579271d26caf_iata-logo-header.svg" alt="IATA"></div><div class="logo-carousel-item"><img src="https://cdn.prod.website-files.com/6a3268e6b878fd22920cd747/6a95661000d7cc627a950852_apple-authorized.svg" alt="Apple Authorized"></div>
+      <div class="logo-carousel-item" aria-hidden="true"><img src="https://cdn.prod.website-files.com/6a3268e6b878fd22920cd747/6a572d869feaf5c0c9629e79_698275eb6f621e22c0ea62fc_Clip%20path%20group%20(1)%201.svg" alt=""></div><div class="logo-carousel-item" aria-hidden="true"><img src="https://cdn.prod.website-files.com/6a3268e6b878fd22920cd747/6a572d869feaf5c0c9629e7d_697cf79ce10c6540765924cd_Clip%20path%20group%201.svg" alt=""></div><div class="logo-carousel-item" aria-hidden="true"><img src="https://cdn.prod.website-files.com/6a3268e6b878fd22920cd747/6a572d869feaf5c0c9629e7c_698275bd119470d073f42434_Clip%20path%20group%20(2)%201.svg" alt=""></div><div class="logo-carousel-item" aria-hidden="true"><img src="https://cdn.prod.website-files.com/6a3268e6b878fd22920cd747/6a572d869feaf5c0c9629e78_697cf79cc3d5271cd7269eeb_Group%201.svg" alt=""></div><div class="logo-carousel-item" aria-hidden="true"><img src="https://cdn.prod.website-files.com/6a3268e6b878fd22920cd747/6a95670fe06b579271d26caf_iata-logo-header.svg" alt=""></div><div class="logo-carousel-item" aria-hidden="true"><img src="https://cdn.prod.website-files.com/6a3268e6b878fd22920cd747/6a95661000d7cc627a950852_apple-authorized.svg" alt=""></div>
+    </div></div>
+
+    <section class="mission-section"><div class="shell"><div class="mission-panel reveal"><article><h2>Mission</h2><div class="mini-rule"></div><p>AUS <strong>equips students with the knowledge, skills, and tools</strong> to contribute to the development and success of organizations. Through practice-oriented studies based on the application of scientific methods, research and development, <strong>AUS graduates are prepared to become competent and confident leaders.</strong></p></article><article><h2>Vision</h2><div class="mini-rule"></div><p>Our vision is to <strong>build a reputation as a prestigious and well-known private higher education institution in Switzerland</strong> that attracts students and faculty from all over the world.</p><img class="mission-logo" src="https://cdn.prod.website-files.com/6a3268e6b878fd22920cd747/6a99cdf83566fae73a65cc9c_AUS%20Logo%202023.png" alt="AUS"></article></div></div></section>
+  </main>
+
+  <footer class="site-footer"><div class="shell"><div class="footer-main">
+    <div class="footer-brand"><a href="index.html" aria-label="AUS home"><img src="https://cdn.prod.website-files.com/6a3268e6b878fd22920cd747/6a572d869feaf5c0c9629e73_AUS%20Logo%20-%20White%20text.avif" alt="AUS"></a><p>American Institute of Applied Sciences in Switzerland. Practice-led business education on the Swiss Riviera.</p><div class="footer-socials"><a href="https://www.linkedin.com/school/aus-swiss/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><rect x="4" y="9" width="3" height="10"></rect><circle cx="5.5" cy="5.5" r="1.5"></circle><path d="M11 19v-6a4 4 0 0 1 8 0v6M11 9v10"></path></svg></a><a href="https://www.facebook.com/american.institute.switzerland" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 21v-8h3l1-4h-4V7c0-1.2.7-2 2.2-2H18V2.2c-.8-.1-1.8-.2-2.8-.2C12 2 10 3.9 10 7v2H7v4h3v8"></path></svg></a><a href="https://www.instagram.com/aus.swiss/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1"></circle></svg></a><a href="https://www.tiktok.com/@aus.swiss" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M15 3v11.5a4.5 4.5 0 1 1-4-4.47M15 3c.6 3 2.3 4.7 5 5"></path></svg></a><a href="https://www.youtube.com/channel/UCKUFsoxwPuaH8bi0vMoSTaQ" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"></rect><path d="m10 9 5 3-5 3Z"></path></svg></a></div></div>
+    <div class="footer-col"><h3 class="footer-heading">Programs</h3><a href="programs.html#bachelor">Bachelor’s Programs</a><a href="programs.html#master">Master’s Programs</a><a href="programs/doctorate/dba.html">Doctorate</a><a href="programs/federal-diploma.html">Federal Diploma</a><a href="find-programs.html">Find Your Program</a><a href="compare-programs.html">Compare Specializations</a><h3 class="footer-heading" style="margin-top:22px">Connect</h3><a href="admissions.html">Admissions</a><a href="contact-us.html">Contact Us</a></div>
+    <div class="footer-col"><h3 class="footer-heading">School</h3><a href="about.html">About AUS</a><a href="about/history.html">History</a><a href="about/faculty.html">Faculty</a><a href="about/accreditation.html">Accreditation &amp; Recognition</a><a href="about/rankings.html">Rankings</a><a href="about/governance.html">Governance</a><a href="faq.html">FAQ</a><a href="student-life/campus.html">Campus Life</a><a href="student-life.html">Student Life</a></div>
+    <div class="footer-col"><h3 class="footer-heading">For AUS Students</h3><a href="https://search.ebscohost.com/login.aspx" target="_blank" rel="noopener">E-Library</a><a href="https://openstax.org/" target="_blank" rel="noopener">OpenStax</a><a href="https://www.oecd.org/en/publications.html" target="_blank" rel="noopener">OECD Publications</a><h3 class="footer-heading" style="margin-top:24px">Visit Us</h3><address class="footer-contact"><div class="footer-contact-row"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg><a href="mailto:info@aus.swiss">info@aus.swiss</a></div><div class="footer-contact-row"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span>Chemin du Levant 5<br>1814 La Tour-de-Peilz<br>Switzerland</span></div><div class="footer-contact-row"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2.1Z"></path></svg><a href="tel:+41219449501">+41 21 944 95 01</a></div></address></div>
+  </div><div class="footer-bottom"><span>© 2026 AUS — American Institute of Applied Sciences in Switzerland</span></div></div></footer>
+
+  <script>
+    (function(){
+      var panel=document.getElementById('mobilePanel');
+      var open=document.getElementById('menuOpen');
+      var close=document.getElementById('menuClose');
+      function setMenu(state){panel.classList.toggle('open',state);panel.setAttribute('aria-hidden',String(!state));document.body.classList.toggle('menu-open',state)}
+      open.addEventListener('click',function(){setMenu(true)});close.addEventListener('click',function(){setMenu(false)});
+      panel.addEventListener('click',function(event){if(event.target.tagName==='A')setMenu(false)});
+      document.addEventListener('keydown',function(event){if(event.key==='Escape')setMenu(false)});
+      var searchForm=document.getElementById('siteSearch');
+      var searchInput=document.getElementById('siteSearchInput');
+      var searchResults=document.getElementById('siteSearchResults');
+      var searchPages=[
+        {title:'Programs',url:'programs.html',keys:'bachelor master doctorate diploma study degree'},
+        {title:'Admissions',url:'admissions.html',keys:'application requirements deadlines documents'},
+        {title:'Tuition & Scholarships',url:'tuition-fees-scholarships.html',keys:'fees finance scholarship costs'},
+        {title:'Careers & Outcomes',url:'careers-outcomes.html',keys:'career alumni employability outcomes'},
+        {title:'Student Life',url:'student-life.html',keys:'campus housing activities switzerland'},
+        {title:'Accreditation & Recognition',url:'about/accreditation.html',keys:'qs ranking accreditation recognition membership'},
+        {title:'About AUS',url:'about.html',keys:'mission vision governance team history'},
+        {title:'Contact AUS',url:'contact-us.html',keys:'contact email phone visit'}
+      ];
+      function showSearch(){
+        var query=searchInput.value.trim().toLowerCase();
+        if(!query){searchResults.hidden=true;searchResults.innerHTML='';return []}
+        var matches=searchPages.filter(function(page){return (page.title+' '+page.keys).toLowerCase().indexOf(query)!==-1}).slice(0,6);
+        searchResults.innerHTML=matches.length?matches.map(function(page){return '<a href="'+page.url+'">'+page.title+'</a>'}).join(''):'<div class="search-empty">No matching page found.</div>';
+        searchResults.hidden=false;return matches
+      }
+      searchInput.addEventListener('input',showSearch);
+      searchForm.addEventListener('submit',function(event){event.preventDefault();var matches=showSearch();if(matches.length===1)window.location.href=matches[0].url});
+      document.addEventListener('click',function(event){if(!searchForm.contains(event.target))searchResults.hidden=true});
+      document.querySelectorAll('.degree-toggle').forEach(function(button){button.addEventListener('click',function(){
+        var row=button.closest('.degree-row');
+        var willOpen=!row.classList.contains('is-open');
+        document.querySelectorAll('.degree-row.is-open').forEach(function(openRow){if(openRow!==row){openRow.classList.remove('is-open');var other=openRow.querySelector('.degree-toggle');if(other)other.setAttribute('aria-expanded','false')}});
+        row.classList.toggle('is-open',willOpen);button.setAttribute('aria-expanded',String(willOpen));
+      })});
+      var observer=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}})},{threshold:.12});
+      document.querySelectorAll('.reveal').forEach(function(element){observer.observe(element)});
+      var reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var counters=document.querySelectorAll('[data-count]');
+      function finishCounter(element){element.textContent=(element.dataset.prefix||'')+element.dataset.count+(element.dataset.suffix||'')}
+      if(reduceMotion){counters.forEach(finishCounter)}else{
+        counters.forEach(function(element){element.textContent=(element.dataset.prefix||'')+'0'+(element.dataset.suffix||'')});
+        var counterObserver=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(!entry.isIntersecting)return;var element=entry.target;var target=Number(element.dataset.count);var started=performance.now();var duration=1300;function tick(now){var progress=Math.min((now-started)/duration,1);var eased=1-Math.pow(1-progress,3);element.textContent=(element.dataset.prefix||'')+Math.round(target*eased)+(element.dataset.suffix||'');if(progress<1)requestAnimationFrame(tick)}requestAnimationFrame(tick);counterObserver.unobserve(element)})},{threshold:.45});
+        counters.forEach(function(element){counterObserver.observe(element)});
+      }
+    })();
+  </script>
+</body>
+</html>
