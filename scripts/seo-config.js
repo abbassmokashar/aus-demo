@@ -188,6 +188,10 @@ const pages = {
     title: 'MBA Innovation, Growth & Family Enterprise Leadership | AUS',
     description: 'Develop innovation, growth and family enterprise leadership expertise in the 120 ECTS MBA specialization at AUS.'
   },
+  '/masters-degree/international-hospitality-management': {
+    title: 'MBA International Hospitality Management | AUS Switzerland',
+    description: 'Develop international hospitality, luxury brand, guest experience and asset management expertise in the 120 ECTS MBA specialization at AUS.'
+  },
   '/doctorate-in-business-administration': {
     title: 'Doctorate in Business Administration in Switzerland | AUS',
     description: 'Pursue applied doctoral research for executive leadership and organizational practice through the DBA at AUS Business School in Switzerland.'
@@ -204,6 +208,21 @@ const pages = {
     title: 'Study Business in Switzerland | AUS Business School',
     description: 'Discover applied business education and student life at AUS Business School on Lake Geneva, and contact admissions for current study information.',
     llms: { label: 'Study business in Switzerland' }
+  },
+  '/study-in-switzerland-v2': {
+    title: 'Study in Switzerland | Request AUS Information',
+    description: 'Discover applied business education, student life and accommodation at AUS in Switzerland, then request information from the admissions team.',
+    llms: { label: 'Study in Switzerland information request' }
+  },
+  '/aviation-management': {
+    title: 'Aviation Management in Switzerland | AUS',
+    description: 'Explore applied aviation business education at AUS in Switzerland, including airport operations, aviation strategy, sustainability and leadership.',
+    llms: { label: 'Aviation management landing page' }
+  },
+  '/aviation-management-specialization': {
+    title: 'Aviation Management Programs in Switzerland | AUS',
+    description: 'Discover AUS aviation pathways in Switzerland, from aviation business and airport operations to strategy, sustainability and leadership.',
+    llms: { label: 'Aviation management landing-page variant' }
   },
   '/veterans-study-in-switzerland': {
     title: 'GI Bill Study in Switzerland for U.S. Veterans | AUS',
@@ -245,7 +264,8 @@ const masterPrograms = {
   '/masters-degree/ai-strategy-digital-transformation': { name: 'MBA Specialization in AI Strategy & Digital Transformation', subject: 'AI strategy and digital transformation' },
   '/masters-degree/financial-strategy-investment-fintech': { name: 'MBA Specialization in Financial Strategy, Investment & FinTech', subject: 'Financial strategy, investment and FinTech' },
   '/masters-degree/global-strategy-risk-supply-chain-leadership': { name: 'MBA Specialization in Global Strategy, Risk & Supply Chain Leadership', subject: 'Global strategy, risk and supply chain leadership' },
-  '/masters-degree/innovation-growth-family-enterprise-leadership': { name: 'MBA Specialization in Innovation, Growth & Family Enterprise Leadership', subject: 'Innovation, growth and family enterprise leadership' }
+  '/masters-degree/innovation-growth-family-enterprise-leadership': { name: 'MBA Specialization in Innovation, Growth & Family Enterprise Leadership', subject: 'Innovation, growth and family enterprise leadership' },
+  '/masters-degree/international-hospitality-management': { name: 'MBA Specialization in International Hospitality Management', subject: 'International hospitality management, luxury brands and guest experience' }
 };
 
 module.exports = { bachelorPrograms, masterPrograms, pages, site };

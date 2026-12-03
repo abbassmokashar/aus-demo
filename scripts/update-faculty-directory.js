@@ -50,7 +50,7 @@ const newFaculty = [
 ];
 
 const facultyImageOverrides = new Map([
-  ['Katarzyna Grzesik-Harz', 'https://cdn.prod.website-files.com/6a3268e6b878fd22920cd747/6aaa76e720608e06540af8c7_Katarzyna%20Grzesik-Harz.webp'],
+  ['Katarzyna Grzesik-Harz', 'https://cdn.prod.website-files.com/6a3268e6b878fd22920cd747/6af6f3471759666bf402c544_mail.google.png'],
   ['Dr. Sajal Kabiraj', 'https://cdn.prod.website-files.com/6a3268e6b878fd22920cd747/6aaa76e70ea617fa38539b78_Sajal%20Kabiraj.webp']
 ]);
 

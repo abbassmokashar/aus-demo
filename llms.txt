@@ -27,8 +27,12 @@ Canonical website: https://www.aus.swiss/
 - [MBA Specialization in Financial Strategy, Investment & FinTech](https://www.aus.swiss/masters-degree/financial-strategy-investment-fintech): Financial strategy, investment and FinTech.
 - [MBA Specialization in Global Strategy, Risk & Supply Chain Leadership](https://www.aus.swiss/masters-degree/global-strategy-risk-supply-chain-leadership): Global strategy, risk and supply chain leadership.
 - [MBA Specialization in Innovation, Growth & Family Enterprise Leadership](https://www.aus.swiss/masters-degree/innovation-growth-family-enterprise-leadership): Innovation, growth and family enterprise leadership.
+- [MBA Specialization in International Hospitality Management](https://www.aus.swiss/masters-degree/international-hospitality-management): International hospitality management, luxury brands and guest experience.
 
 - [Study business in Switzerland](https://www.aus.swiss/study-in-switzerland): Discover applied business education and student life at AUS Business School on Lake Geneva, and contact admissions for current study information.
+- [Study in Switzerland information request](https://www.aus.swiss/study-in-switzerland-v2): Discover applied business education, student life and accommodation at AUS in Switzerland, then request information from the admissions team.
+- [Aviation management landing page](https://www.aus.swiss/aviation-management): Explore applied aviation business education at AUS in Switzerland, including airport operations, aviation strategy, sustainability and leadership.
+- [Aviation management landing-page variant](https://www.aus.swiss/aviation-management-specialization): Discover AUS aviation pathways in Switzerland, from aviation business and airport operations to strategy, sustainability and leadership.
 - [GI Bill study in Switzerland for U.S. veterans](https://www.aus.swiss/veterans-study-in-switzerland): Eligible U.S. veterans can learn how Post-9/11 GI Bill benefits may support approved study at AUS in Switzerland and contact the admissions team for guidance.
 
 ## Admissions and student information

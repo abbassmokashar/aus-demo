@@ -11,7 +11,7 @@ const programs = [
   {
     level: 'BBA', slug: 'aviation-business-airport-operations',
     title: 'Aviation Business & Airport Operations',
-    summary: 'Build a strong business foundation while learning how airports, airlines and service partners coordinate passenger, cargo and commercial operations.',
+    summary: `Launch your career in a dynamic global industry with our specialization in Aviation Business & Airport Operations. This targeted curriculum blends core business principles with specialized training in airline logistics, airport infrastructure, and international aviation regulations. Through real-world case studies and hands-on operational simulations, you will develop the strategic leadership skills required to manage complex airfield environments. Prepare to step confidently into high-demand roles, driving safety, efficiency, and innovation in airports and airlines worldwide.`,
     themes: ['Airport and airline operations', 'Aviation service and customer experience', 'Safety, regulation and operational planning', 'Business analysis for aviation decisions'],
     careers: ['Airport operations', 'Airline commercial services', 'Ground handling coordination', 'Aviation consultancy support', 'Cargo and logistics operations'],
     image: 'https://cdn.prod.website-files.com/6a3268e6b878fd22920cd747/6aa411536fd6ec0c21dc4ac3_bachelors-aviation-management-1.jpg.webp'
@@ -19,7 +19,7 @@ const programs = [
   {
     level: 'MBA', slug: 'aviation-strategy-sustainability-leadership',
     title: 'Aviation Strategy, Sustainability & Leadership',
-    summary: 'Examine the strategic choices facing airlines, airports and aviation partners as the sector responds to growth, regulation and sustainability priorities.',
+    summary: `Elevate your executive potential with our master's specialization in Aviation Strategy, Sustainability & Leadership. Designed for forward-thinking professionals, this advanced curriculum focuses on decarbonisation strategies, sustainable aviation fuels (SAF), global regulatory compliance, and resilient corporate governance. You will analyze complex industry shifts and master the strategic framework needed to lead airlines and aerospace organizations toward a net-zero future. Graduate ready to spearhead sustainable transformation and drive high-level policy as an impactful, visionary leader in global aviation.`,
     themes: ['Aviation strategy and competitive positioning', 'Sustainable aviation and operational change', 'Airport and airline leadership', 'Risk, regulation and stakeholder decisions'],
     careers: ['Airline strategy', 'Airport management', 'Aviation consulting', 'Sustainability and transformation', 'Regulatory and industry organizations'],
     image: 'https://cdn.prod.website-files.com/6a3268e6b878fd22920cd747/6aa411556fd6ec0c21dc4c2f_masters-aviation-management-1.png.webp'
@@ -27,7 +27,7 @@ const programs = [
   {
     level: 'BBA', slug: 'business-analytics-ai-applications',
     title: 'Business Analytics & AI Applications',
-    summary: 'Learn how organizations use data, analytical methods and responsible AI applications to understand performance and improve business decisions.',
+    summary: `Accelerate your career in the data-driven economy with our specialization in Business Analytics & AI Applications. This cutting-edge curriculum bridges traditional business strategy with advanced data science, machine learning, and artificial intelligence technologies. Through hands-on projects, you will learn to transform complex datasets into actionable insights and build predictive models that optimize corporate decision-making. Prepare to lead digital transformation and drive innovation as a high-demand tech leader in any modern industry.`,
     themes: ['Business data and analytical thinking', 'Data visualization and communication', 'AI applications in business functions', 'Responsible use of data and technology'],
     careers: ['Business analytics', 'Reporting and insights', 'Digital operations', 'Technology project support', 'Data-informed consulting'],
     image: 'https://cdn.prod.website-files.com/6a3268e6b878fd22920cd747/6ab7dc4ad16264f1483c4078_AUS-Computer-Lab.jpg.webp'
@@ -35,7 +35,7 @@ const programs = [
   {
     level: 'MBA', slug: 'ai-strategy-digital-transformation',
     title: 'AI Strategy & Digital Transformation',
-    summary: 'Develop the management perspective needed to evaluate AI opportunities, guide digital change and connect technology investment with organizational priorities.',
+    summary: `Position yourself at the forefront of corporate innovation with our master's specialization in AI Strategy & Digital Transformation. This advanced curriculum equips executives to architect enterprise-wide digital strategies, deploy generative AI technologies, and manage complex cultural shifts. Through high-level strategic auditing and ethical frameworks, you will learn to monetize data assets, optimize automated workflows, and build resilient, tech-driven organizations. Graduate ready to steer multinational firms through digital disruption as a visionary chief officer or transformation consultant.`,
     themes: ['AI strategy and business value', 'Digital transformation leadership', 'Technology governance and responsible adoption', 'Data-enabled operating models'],
     careers: ['Digital transformation', 'AI strategy and governance', 'Technology consulting', 'Innovation management', 'Business systems leadership'],
     image: 'https://cdn.prod.website-files.com/6a3268e6b878fd22920cd747/6aa411573737214f498cdb98_masters-data-analytics-1.jpg.webp'
@@ -43,7 +43,7 @@ const programs = [
   {
     level: 'BBA', slug: 'finance-fintech-digital-banking',
     title: 'Finance, FinTech & Digital Banking',
-    summary: 'Study the foundations of finance alongside the technologies and service models changing banking, payments, investment and financial decision-making.',
+    summary: `Master the future of the financial sector with our specialization in Finance, FinTech & Digital Banking. This forward-thinking curriculum combines core financial theory with cutting-edge technologies like blockchain, algorithmic trading, and digital payment ecosystems. Through practical case studies, you will explore how automated banking, AI-driven risk assessment, and decentralized networks are reshaping global commerce. Prepare to thrive as a next-generation finance professional, driving digital disruption and innovation in modern banking and investment firms.`,
     themes: ['Corporate finance and financial analysis', 'Banking and digital financial services', 'Investment and risk fundamentals', 'FinTech products and business models'],
     careers: ['Financial analysis', 'Banking operations', 'FinTech business development', 'Investment support', 'Risk and compliance support'],
     image: 'https://cdn.prod.website-files.com/6a3268e6b878fd22920cd747/6ab7dc4ae73b95aeaf6c67f2_accounting-hero.jpg.webp'
@@ -51,7 +51,7 @@ const programs = [
   {
     level: 'MBA', slug: 'financial-strategy-investment-fintech',
     title: 'Financial Strategy, Investment & FinTech',
-    summary: 'Connect financial strategy with investment analysis and digital finance to support complex decisions in established institutions and emerging ventures.',
+    summary: `Accelerate your executive trajectory with our master's specialization in Financial Strategy, Investment & FinTech. This advanced curriculum integrates corporate governance and quantitative investment frameworks with cutting-edge innovations in algorithmic trading, blockchain engineering, and decentralized finance. You will master the strategic tools needed to direct capital allocation, manage high-stakes risk, and navigate the rapidly shifting digital regulatory landscape. Graduate prepared to command high-level roles as a CFO, investment strategist, or fintech pioneer in the global financial sector.`,
     themes: ['Financial strategy and value creation', 'Investment analysis and portfolio decisions', 'FinTech innovation and digital banking', 'Risk, governance and financial regulation'],
     careers: ['Corporate finance', 'Investment management', 'FinTech strategy', 'Financial consulting', 'Risk and governance'],
     image: 'https://cdn.prod.website-files.com/6a3268e6b878fd22920cd747/6aa41157d798236eaa77bcbb_masters-finance-1.jpg.webp'
@@ -59,7 +59,7 @@ const programs = [
   {
     level: 'BBA', slug: 'international-business-trade-supply-chain',
     title: 'International Business, Trade & Supply Chain',
-    summary: 'Understand how organizations operate across borders and how trade, sourcing, logistics and cultural context shape international business decisions.',
+    summary: `Navigate the complexities of the global marketplace with our specialization in International Business, Trade & Supply Chain. This comprehensive curriculum integrates global marketing and trade policies with modern logistics, sourcing strategies, and digital supply chain technologies. Through real-world case studies, you will learn to manage cross-border operations, mitigate geopolitical risks, and optimize international distribution networks. Prepare to step into high-demand leadership roles, driving seamless commerce and sustainable growth for multinational organizations.`,
     themes: ['International business environments', 'Trade and market entry', 'Supply chain and logistics foundations', 'Cross-cultural management and negotiation'],
     careers: ['International business development', 'Trade operations', 'Procurement and sourcing', 'Supply chain coordination', 'Logistics and market support'],
     image: 'https://cdn.prod.website-files.com/6a3268e6b878fd22920cd747/6aa411543678d7a4dbc42b93_bachelors-international-business-1.png.webp'
@@ -67,7 +67,7 @@ const programs = [
   {
     level: 'MBA', slug: 'global-strategy-risk-supply-chain-leadership',
     title: 'Global Strategy, Risk & Supply Chain Leadership',
-    summary: 'Prepare to lead across international markets by combining global strategy with risk analysis and resilient supply chain decision-making.',
+    summary: `Empower your executive decision-making with our master's specialization in Global Strategy, Risk & Supply Chain Leadership. This strategic curriculum prepares leaders to architect resilient global supply networks, mitigate complex geopolitical and economic risks, and deploy predictive digital logistics. Through advanced scenario planning and cross-border operational frameworks, you will learn to navigate market volatility and drive sustainable corporate growth. Graduate ready to command high-level executive roles, ensuring operational agility and strategic continuity for multinational enterprises.`,
     themes: ['Global strategy and market positioning', 'Geopolitical and operational risk', 'Supply chain resilience and performance', 'International leadership and stakeholder management'],
     careers: ['Global strategy', 'Supply chain leadership', 'International risk management', 'Operations consulting', 'Procurement and logistics management'],
     image: 'https://cdn.prod.website-files.com/6a3268e6b878fd22920cd747/6aa41159ae0d146e06d71ba6_masters-international-business-1.jpg.webp'
@@ -75,7 +75,7 @@ const programs = [
   {
     level: 'BBA', slug: 'entrepreneurship-innovation-family-business',
     title: 'Entrepreneurship, Innovation & Family Business',
-    summary: 'Develop the practical skills to test new ideas, understand growing ventures and support continuity and renewal in family-owned organizations.',
+    summary: `Launch your own venture or scale a generational enterprise with our specialization in Entrepreneurship, Innovation & Family Business. This dynamic curriculum focuses on venture capital, lean startup methodologies, disruptive innovation strategy, and the unique governance structures of family-owned firms. Through practical business modeling and leadership training, you will learn to navigate succession planning, foster corporate agility, and turn creative concepts into sustainable commercial realities. Prepare to step out as a resilient founder, strategic successor, or corporate innovator ready to drive long-term growth.`,
     themes: ['Entrepreneurial opportunity and venture design', 'Innovation and business model development', 'Family business governance and succession', 'Growth planning and entrepreneurial finance'],
     careers: ['New venture development', 'Family business management', 'Innovation teams', 'Business development', 'Small and medium enterprise consulting'],
     image: 'https://cdn.prod.website-files.com/6a3268e6b878fd22920cd747/6aa411522390ac4580ee3b47_bachelors-business-management-1.jpg.webp'
@@ -83,7 +83,7 @@ const programs = [
   {
     level: 'MBA', slug: 'innovation-growth-family-enterprise-leadership',
     title: 'Innovation, Growth & Family Enterprise Leadership',
-    summary: 'Explore how leaders guide innovation, finance growth and manage governance, succession and renewal in entrepreneurial and family enterprises.',
+    summary: `Secure your organization’s legacy and future growth with our master's specialization in Innovation, Growth & Family Enterprise Leadership. This advanced curriculum addresses the critical intersection of corporate entrepreneurship, scaling strategies, generational succession, and wealth governance. Through high-level strategic frameworks, you will learn to champion disruptive innovation, resolve complex familial dynamics, and guide long-term capital preservation. Graduate prepared to lead with authority as an entrepreneurial founder, next-generation successor, or executive director of high-growth enterprises.`,
     themes: ['Innovation strategy and portfolio choices', 'Growth leadership and organizational scaling', 'Family enterprise governance and succession', 'Entrepreneurial finance and strategic renewal'],
     careers: ['Innovation leadership', 'Growth strategy', 'Family enterprise management', 'Entrepreneurial consulting', 'Venture and business development'],
     image: 'https://cdn.prod.website-files.com/6a3268e6b878fd22920cd747/6aa4115bfa4ea9b34d427c5f_masters-leadership-and-change-1.jpg.webp'
@@ -91,12 +91,20 @@ const programs = [
   {
     level: 'BBA', slug: 'hospitality-management',
     title: 'Hospitality Management',
-    summary: 'Combine business foundations with hospitality operations, guest experience, revenue management and practical preparation for international service-sector careers.',
+    summary: `Step into the world’s most dynamic service industry with our specialization in Hospitality Management. This comprehensive curriculum pairs core business fundamentals with advanced training in luxury hotel operations, guest experience design, event planning, and sustainable tourism. Through hands-on operational projects and real-world case studies, you will master the strategic leadership and intercultural communication skills needed to run premium venues. Prepare to launch an international career, managing world-class resorts, boutique spaces, and global corporate hospitality brands.`,
     themes: ['Hospitality operations', 'Guest experience and service excellence', 'Revenue and yield management', 'Sustainable tourism and events'],
     careers: ['Hotel and resort operations', 'Food and beverage management', 'Revenue management', 'Events and banqueting', 'Guest relations'],
     image: 'https://cdn.prod.website-files.com/6a3268e6b878fd22920cd747/6aa41153ec7e23c6ba9485ea_bachelors-hospitality-management-1.jpg.webp',
     standalone: true,
     preserveExistingPage: true
+  },
+  {
+    level: 'MBA', slug: 'international-hospitality-management',
+    title: 'International Hospitality Management',
+    summary: `Elevate your executive career in the luxury service economy with our master's specialization in International Hospitality Management. This advanced curriculum focuses on global brand scaling, strategic asset management, data-driven guest experience optimization, and sustainable corporate development. Through high-level business models and market analysis, you will master the leadership frameworks required to navigate international luxury markets and changing consumer trends. Graduate ready to command senior executive roles, directing premier global brands, world-class resorts, and multinational hospitality portfolios.`,
+    themes: ['Global hospitality brand strategy', 'Strategic hospitality asset management', 'Data-driven guest experience optimization', 'Sustainable corporate development'],
+    careers: ['International hospitality leadership', 'Luxury brand management', 'Hotel and resort portfolio management', 'Hospitality asset management', 'Guest experience strategy'],
+    image: 'https://cdn.prod.website-files.com/6a3268e6b878fd22920cd747/6aa411534b6e4d60b6654dbc_bachelors-hospitality-management-2.jpg.webp'
   },
   {
     level: 'DBA', slug: 'doctorate-in-business-administration',
@@ -137,6 +145,28 @@ for (const program of programs) {
   if (!program.degree) program.degree = program.level === 'BBA' ? 'Bachelor of Business Administration' : 'Master of Business Administration';
   if (!program.credits) program.credits = program.level === 'BBA' ? '180 ECTS' : '120 ECTS';
 }
+
+const heroSummaries = {
+  'aviation-business-airport-operations': 'Build business expertise for careers across airport, airline and aviation operations.',
+  'business-analytics-ai-applications': 'Turn business data and responsible AI applications into clearer, better-informed decisions.',
+  'finance-fintech-digital-banking': 'Connect financial fundamentals with the technologies reshaping banking, payments and investment.',
+  'international-business-trade-supply-chain': 'Develop the cross-border perspective needed for international trade, logistics and supply chains.',
+  'entrepreneurship-innovation-family-business': 'Build the practical skills to launch ventures, guide innovation and strengthen family enterprises.',
+  'hospitality-management': 'Combine business foundations with hospitality operations, guest experience and service leadership.',
+  'aviation-strategy-sustainability-leadership': 'Lead aviation strategy, sustainability and organizational change in a rapidly evolving global sector.',
+  'ai-strategy-digital-transformation': 'Guide responsible AI adoption and connect digital transformation with organizational priorities.',
+  'financial-strategy-investment-fintech': 'Combine financial strategy, investment analysis and FinTech for complex leadership decisions.',
+  'global-strategy-risk-supply-chain-leadership': 'Lead resilient international operations through strategy, risk and supply chain expertise.',
+  'innovation-growth-family-enterprise-leadership': 'Guide innovation, growth, succession and renewal in entrepreneurial and family enterprises.',
+  'international-hospitality-management': 'Lead international hospitality brands, guest experiences and high-value service portfolios.',
+  'doctorate-in-business-administration': 'Apply advanced research to complex organizational and management challenges.',
+  'swiss-federal-diploma-business-administration': 'Advance your professional management expertise through a Swiss-recognized qualification.'
+};
+
+for (const program of programs) program.heroSummary = heroSummaries[program.slug] || program.summary;
+
+const levelOrder = { BBA: 0, MBA: 1, DBA: 2, Diploma: 3 };
+const orderedPrograms = [...programs].sort((a, b) => levelOrder[a.level] - levelOrder[b.level]);
 
 const structure = {
   BBA: [
@@ -216,6 +246,7 @@ function finderProfile(program) {
     'financial-strategy-investment-fintech': ['finance', 'finance', 'numbers', 'lead', 'analytical', 'leadership'],
     'global-strategy-risk-supply-chain-leadership': ['global', 'global', 'leading', 'global', 'international', 'leadership'],
     'innovation-growth-family-enterprise-leadership': ['management', 'management', 'leading', 'transform', 'practical', 'leadership'],
+    'international-hospitality-management': ['hospitality', 'hospitality', 'sector', 'lead', 'international', 'leadership'],
     'doctorate-in-business-administration': ['management', 'management', 'leading', 'executive', 'leadership', 'prestige'],
     'swiss-federal-diploma-business-administration': ['management', 'management', 'leading', 'foundation', 'practical', 'flexible']
   }[program.slug] || ['management', 'management', 'leading', 'specialist', 'practical', 'leadership'];
@@ -270,12 +301,49 @@ function programPage(program) {
   const from = program.source;
   const siblings = programs.filter((item) => item.level === program.level && item.slug !== program.slug).slice(0, 2);
   const items = structure[program.level];
-  return `<!doctype html><html lang="en-CH">${head(`${program.title} ${program.level} | AUS Switzerland`)}<body>${header(from)}<main><section class="hero"><div class="hero-media"><img fetchpriority="high" src="${program.image}" alt="${esc(program.title)} at AUS"></div><div class="shell hero-content"><span class="eyebrow">${program.level} specialization</span><h1>${esc(program.title)}<strong>${program.degree}</strong></h1><p>${esc(program.summary)}</p><div class="hero-actions"><a class="btn btn-primary" href="${applyUrl}">Apply Now</a><a class="btn btn-light" href="${href(from, 'contact-us.html')}">Talk to Admissions</a></div></div></section><section class="facts"><div class="shell facts-grid"><div class="fact"><span>Qualification</span><strong>${program.level}</strong></div><div class="fact"><span>Credits</span><strong>${program.credits}</strong></div><div class="fact"><span>Study approach</span><strong>Applied and in person</strong></div><div class="fact"><span>Location</span><strong>La Tour-de-Peilz</strong></div></div></section><section class="section"><div class="shell"><span class="section-label">Program overview</span><h2>Business foundations with focused expertise</h2><p class="lead">${esc(program.summary)} The specialization connects focused study with broader management knowledge and practical work, helping students apply what they learn to realistic organizational questions.</p><div class="theme-grid">${program.themes.map((theme, index) => `<article class="theme-card"><span>0${index + 1}</span><h3>${esc(theme)}</h3></article>`).join('')}</div></div></section><section class="section alt"><div class="shell"><span class="section-label">Academic structure</span><h2>${program.credits} from foundations to application</h2><p class="lead">The structure combines management study, focused specialization, learning across disciplines and professional practice.</p><div class="structure-grid">${items.map((item) => `<article class="structure-card"><strong>${item[1]}</strong><h3>${item[0]}</h3><p>${item[2]}</p></article>`).join('')}</div></div></section><section class="section"><div class="shell split"><div><span class="section-label">Professional direction</span><h2>Apply your learning to current business challenges</h2><p class="lead">Students connect academic study with an internship or applied project. Working professionals may address a relevant challenge within their organization where appropriate.</p><ul class="career-list">${program.careers.map((career) => `<li>${esc(career)}</li>`).join('')}</ul></div><div class="split-media"><img loading="lazy" src="${program.image}" alt="Applied learning related to ${esc(program.title)}"></div></div></section><section class="section alt"><div class="shell"><span class="section-label">Explore related pathways</span><h2>Continue comparing your options</h2><div class="related">${siblings.map((item) => `<a href="${programLink(from, item)}"><span>${item.level} specialization</span><strong>${esc(item.title)}</strong></a>`).join('')}</div></div></section><section class="cta"><div class="shell cta-inner"><div><span class="eyebrow">Admissions</span><h2>Discuss your study plans with AUS</h2><p>Our Admissions team can explain entry requirements, intake availability and the next steps in your application.</p></div><div class="hero-actions"><a class="btn btn-light" href="${href(from, 'contact-us.html')}">Contact Admissions</a><a class="btn btn-primary" href="${applyUrl}">Apply Now</a></div></div></section></main>${footer(from)}${scripts()}</body></html>`;
+  const templatePath = path.join(root, 'programs/bachelors/hospitality-management.html');
+  let html = fs.readFileSync(templatePath, 'utf8');
+  const isBba = program.level === 'BBA';
+  const duration = isBba ? 'Three years' : 'Two years';
+  const terms = isBba ? 'nine academic terms' : 'six academic terms';
+  const fee = isBba ? "CHF 28'000 per year" : "CHF 25'000 per year";
+  const levelLabel = isBba ? 'Bachelor of Business Administration' : 'Master of Business Administration';
+  const admissionsIntro = isBba
+    ? "Applicants should hold a recognized secondary-school qualification or equivalent. Admission is based on a holistic review and an online interview."
+    : "Applicants should hold a recognized bachelor’s degree or equivalent. No GMAT or entrance examination is required; admission is based on a holistic review and an online interview.";
+  const pageStyles = `<style id="current-program-rich-style">
+  .current-program-overview,.current-program-curriculum,.current-program-careers,.current-program-practice,.current-program-admissions{padding:clamp(58px,8vw,108px) 0}.current-program-overview{background:#fff}.current-program-curriculum,.current-program-admissions{background:#f1f1ef}.current-program-heading{max-width:850px}.current-program-heading .eyebrow{color:var(--crimson)}.current-program-heading h2{margin:12px 0 18px;font-family:var(--font-serif);font-style:italic;font-weight:500;font-size:clamp(32px,4.3vw,58px);line-height:1.08;color:var(--navy)}.current-program-heading p{max-width:790px;color:var(--ink-soft);font-size:clamp(15px,1.3vw,18px);line-height:1.78}.current-program-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(30px,5vw,54px)}.current-program-card{min-width:0;padding:clamp(22px,3vw,34px);border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 12px 36px rgba(34,41,95,.055)}.current-program-card>span{display:block;margin-bottom:26px;color:var(--crimson);font-size:12px;font-weight:800;letter-spacing:.1em}.current-program-card h3{margin:0;color:var(--navy);font-family:var(--font-serif);font-style:italic;font-size:clamp(18px,1.6vw,23px);line-height:1.25}.current-program-card p{margin:12px 0 0;color:var(--ink-soft);font-size:14px;line-height:1.65}.current-program-structure{grid-template-columns:repeat(5,minmax(0,1fr))}.current-program-structure strong{display:block;color:var(--crimson);font-size:21px}.current-program-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,.82fr);gap:clamp(36px,7vw,90px);align-items:center}.current-program-media{overflow:hidden;min-height:480px;border-radius:20px}.current-program-media img{width:100%;height:100%;min-height:480px;object-fit:cover}.current-program-career-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:30px 0 0;padding:0;list-style:none}.current-program-career-list li{padding:17px 19px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--navy);font-weight:700}.current-program-practice{background:#111827;color:#fff}.current-program-practice .current-program-heading h2{color:#fff}.current-program-practice .current-program-heading p{color:rgba(255,255,255,.7)}.current-program-admission-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:34px}.current-program-admission-grid article{padding:28px;border:1px solid rgba(34,41,95,.12);border-radius:16px;background:#fff}.current-program-admission-grid strong{display:block;margin-bottom:10px;color:var(--crimson);font-size:12px;letter-spacing:.08em;text-transform:uppercase}.current-program-admission-grid h3{margin:0 0 10px;color:var(--navy);font-family:var(--font-serif);font-style:italic;font-size:22px}.current-program-admission-grid p{margin:0;color:var(--ink-soft);font-size:14px;line-height:1.65}.current-program-cta{padding:clamp(58px,7vw,94px) 0;background:var(--navy);color:#fff}.current-program-cta-inner{display:flex;align-items:center;justify-content:space-between;gap:36px}.current-program-cta h2{max-width:700px;margin:8px 0 0;font-family:var(--font-serif);font-style:italic;font-size:clamp(32px,4vw,54px);line-height:1.08}.current-program-cta .hero-cta{flex:none;background:#fff;color:var(--navy)}
+  @media(max-width:980px){.current-program-grid,.current-program-structure{grid-template-columns:repeat(2,minmax(0,1fr))}.current-program-split{grid-template-columns:1fr}.current-program-media,.current-program-media img{min-height:380px}.current-program-admission-grid{grid-template-columns:1fr}.current-program-cta-inner{align-items:flex-start;flex-direction:column}}
+  @media(max-width:600px){.current-program-grid,.current-program-structure,.current-program-career-list,main section>.wrap[style*="grid-template-columns:repeat(4"]{grid-template-columns:1fr!important}.current-program-media,.current-program-media img{min-height:300px}.current-program-card{padding:22px}.current-program-cta .hero-cta{width:100%;justify-content:center}}
+  </style>`;
+  const main = `<main class="current-program-page">
+  <section class="hero" id="program-overview" data-chapter="01" data-chapter-label="Overview">
+    <div class="hero-bg"><img fetchpriority="high" src="${program.image}" alt="${esc(program.title)} at AUS"></div>
+    <div class="hero-inner"><span class="hero-badge reveal">${levelLabel}</span><h1 class="reveal d1" style="font-size:clamp(48px,8vw,104px);line-height:.95;max-width:1100px;">${esc(program.title)}</h1><p class="hero-sub reveal d2">${esc(program.heroSummary)}</p><div class="hero-row reveal d2"><a href="${applyUrl}" class="hero-cta hero-cta-primary">Apply Now</a><a href="${href(from, 'contact-us.html')}" class="hero-cta hero-cta-secondary">Talk to Admissions</a></div></div><div class="hero-scroll">Scroll</div>
+  </section>
+  <div class="hero-mobile"><div class="hero-mob-img"><img src="${program.image}" alt="${esc(program.title)}"></div><div class="hero-mob-content"><span class="hero-mob-badge">${levelLabel}</span><h1>${esc(program.title)}</h1><p class="hero-mob-sub">${duration}, ${terms}, ${program.credits}.</p><div class="hero-mob-ctas"><a href="${applyUrl}" class="hero-cta hero-cta-primary">Apply Now</a><a href="${href(from, 'contact-us.html')}" class="hero-cta hero-cta-secondary">Talk to Admissions</a></div></div></div>
+  <section style="padding:clamp(32px,4vw,48px) 0;border-bottom:1px solid var(--line);"><div class="wrap" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;"><div><span class="eyebrow">Structure</span><strong style="display:block;color:var(--navy);font-size:18px;">${duration}</strong></div><div><span class="eyebrow">Study Mode</span><strong style="display:block;color:var(--navy);font-size:18px;">Full-Time and In Person</strong></div><div><span class="eyebrow">Credits</span><strong style="display:block;color:var(--navy);font-size:18px;">${program.credits}</strong></div><div><span class="eyebrow">Location</span><strong style="display:block;color:var(--navy);font-size:18px;">La Tour-de-Peilz</strong></div></div></section>
+  <section class="current-program-overview" id="program-details" data-chapter="02" data-chapter-label="Program Overview"><div class="wrap"><div class="current-program-heading reveal"><span class="eyebrow">Program Overview</span><h2>Business foundations with focused expertise.</h2><p>${esc(program.summary)}</p></div><div class="current-program-grid stagger">${program.themes.map((theme, index) => `<article class="current-program-card reveal"><span>0${index + 1}</span><h3>${esc(theme)}</h3></article>`).join('')}</div></div></section>
+  <section class="current-program-curriculum" id="academic-structure" data-chapter="03" data-chapter-label="Academic Structure"><div class="wrap"><div class="current-program-heading reveal"><span class="eyebrow">Academic Structure</span><h2>${program.credits} from foundations to application.</h2><p>The structure combines management study, focused specialization, learning across disciplines and professional practice.</p></div><div class="current-program-grid current-program-structure stagger">${items.map((item, index) => `<article class="current-program-card reveal"><span>0${index + 1}</span><strong>${item[1]}</strong><h3>${esc(item[0])}</h3><p>${esc(item[2])}</p></article>`).join('')}</div></div></section>
+  <section class="current-program-careers" id="professional-direction" data-chapter="04" data-chapter-label="Professional Direction"><div class="wrap current-program-split"><div class="current-program-heading reveal"><span class="eyebrow">Professional Direction</span><h2>Apply your learning to current business challenges.</h2><p>Students connect academic study with an internship or applied project. Working professionals may address a relevant challenge within their organization where appropriate.</p><ul class="current-program-career-list">${program.careers.map((career) => `<li>${esc(career)}</li>`).join('')}</ul></div><div class="current-program-media reveal"><img loading="lazy" src="${program.image}" alt="Applied learning related to ${esc(program.title)}"></div></div></section>
+  <section class="current-program-practice" id="related-programs" data-chapter="05" data-chapter-label="Related Programs"><div class="wrap"><div class="current-program-heading reveal"><span class="eyebrow">Explore Related Pathways</span><h2>Continue comparing your options.</h2></div><div class="current-program-grid stagger">${siblings.map((item, index) => `<a class="current-program-card reveal" href="${programLink(from, item)}"><span>0${index + 1}</span><h3>${esc(item.title)}</h3><p>${item.level} specialization</p></a>`).join('')}</div></div></section>
+  <section class="current-program-admissions" id="admissions" data-chapter="06" data-chapter-label="Admissions"><div class="wrap"><div class="current-program-heading reveal"><span class="eyebrow">Admissions</span><h2>Discuss your study plans with AUS.</h2><p>${admissionsIntro}</p></div><div class="current-program-admission-grid"><article><strong>Language</strong><h3>English proficiency</h3><p>English C-Level. CEFR B2 may be considered following a successful oral interview.</p></article><article><strong>Education</strong><h3>${isBba ? 'Secondary-school qualification' : 'Bachelor’s degree'}</h3><p>A recognized qualification with good academic achievement and supporting academic records.</p></article><article><strong>Motivation</strong><h3>Your goals and contribution</h3><p>A personal statement explaining your study goals, professional direction and the value you will bring to your peer group.</p></article></div></div></section>
+  <section id="tuition" data-chapter="07" data-chapter-label="Tuition" style="padding:clamp(40px,5vw,64px) 0;border-bottom:1px solid var(--line);"><div class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;"><div><span class="eyebrow">Tuition</span><strong style="display:block;color:var(--navy);font-family:var(--font-serif);font-style:italic;font-size:clamp(28px,4vw,44px);">${fee}</strong></div><a href="${href(from, 'cost-calculator.html')}" class="hero-cta" style="background:var(--navy);color:#fff;">Estimate Your Costs</a></div></section>
+  <section class="current-program-cta" id="next-step" data-chapter="08" data-chapter-label="Next Step"><div class="wrap current-program-cta-inner"><div><span class="eyebrow">Next Step</span><h2>Discuss your study plans with AUS.</h2></div><div class="hero-row"><a class="hero-cta" href="${href(from, 'contact-us.html')}">Contact Admissions</a><a class="hero-cta hero-cta-primary" href="${applyUrl}">Apply Now</a></div></div></section>
+  </main>`;
+  html = html.replace(/<!-- AUS SEO START -->[\s\S]*?<!-- AUS SEO END -->\s*/g, '');
+  html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(program.title)} | AUS Switzerland</title>`);
+  html = html.replace('</head>', `${pageStyles}</head>`);
+  // Hospitality's page is the visual shell, but it has no <main> wrapper.
+  // Replace its content region by stable comment/footer boundaries so none of
+  // the Hospitality copy or imagery can leak into another program page.
+  html = html.replace(/<!-- HERO -->[\s\S]*?(?=<footer\b)/, `${main}\n`);
+  return html;
 }
 
 function overviewPage() {
   const from = 'programs.html';
-  const pairs = programs.filter((program) => program.level === 'BBA' && !program.standalone).map((bba) => ({ bba, mba: programs[programs.indexOf(bba) + 1] }));
+  const pairs = programs.filter((program) => program.level === 'BBA').map((bba) => ({ bba, mba: programs[programs.indexOf(bba) + 1] }));
   const hospitality = programs.find((program) => program.slug === 'hospitality-management');
   const cards = pairs.map((pair, index) => `<article class="pathway"><div class="pathway-number">0${index + 1}</div><div><span>BBA foundations and application</span><h3><a href="${programLink(from, pair.bba)}">${esc(pair.bba.title)}</a></h3><p>${esc(pair.bba.summary)}</p></div><div><span>MBA strategy and leadership</span><h3><a href="${programLink(from, pair.mba)}">${esc(pair.mba.title)}</a></h3><p>${esc(pair.mba.summary)}</p></div></article>`).join('');
   const extra = `<style>.portfolio-hero .hero-media img{object-position:center 46%}.portfolio-intro{max-width:850px}.pathways{display:grid;gap:18px;margin-top:48px}.pathway{display:grid;grid-template-columns:70px 1fr 1fr;gap:26px;padding:30px;background:#fff;border:1px solid var(--line);border-radius:20px}.pathway-number{font-family:var(--serif);font-size:42px;color:var(--crimson)}.pathway span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:800}.pathway h3{font-size:22px;color:var(--navy);margin:11px 0}.pathway h3 a:hover{color:var(--crimson)}.pathway p{font-size:14px;line-height:1.65;color:var(--muted)}.standalone-pathway{margin-top:28px;padding:34px;border:1px solid var(--line);border-radius:20px;background:var(--navy);color:#fff;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center}.standalone-pathway span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#fff737;font-weight:800}.standalone-pathway h3{font-size:28px;margin:10px 0}.standalone-pathway p{max-width:720px;color:rgba(255,255,255,.72);line-height:1.65}.standalone-pathway .btn{background:#fff;color:var(--navy)}.level-compare{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:42px}.level-card{padding:34px;border:1px solid var(--line);border-radius:20px;background:#fff}.level-card strong{font-family:var(--serif);font-size:46px;color:var(--crimson)}.level-card h3{font-size:24px;color:var(--navy);margin:16px 0}.level-card p{color:var(--muted);line-height:1.65}@media(max-width:760px){.pathway,.standalone-pathway{grid-template-columns:1fr}.pathway-number{font-size:28px}.level-compare{grid-template-columns:1fr}}</style>`;
@@ -297,9 +365,10 @@ function legacyProgramCard(from, program, index) {
     'ai-strategy-digital-transformation': 'Guide responsible AI strategy and digital change.',
     'financial-strategy-investment-fintech': 'Lead investment, FinTech and financial strategy.',
     'global-strategy-risk-supply-chain-leadership': 'Build resilient global strategy and supply chains.',
-    'innovation-growth-family-enterprise-leadership': 'Lead innovation, growth and family enterprise.'
+    'innovation-growth-family-enterprise-leadership': 'Lead innovation, growth and family enterprise.',
+    'international-hospitality-management': 'Lead international hospitality brands and portfolios.'
   };
-  return `<a href="${programLink(from, program)}" class="prog-card reveal${delay}"><div class="prog-card-bg"><img loading="lazy" decoding="async" class="archive-plate" src="${program.image}" alt="${esc(program.title)}"></div><div class="prog-card-content"><div class="prog-card-top"><span class="prog-card-tag">${tag}</span><span class="prog-card-num">${String(index + 1).padStart(2, '0')}</span></div><h3 class="prog-card-name">${esc(program.title)}</h3><div class="prog-card-detail"><span class="prog-card-duration">${duration}</span><p class="prog-card-desc">${esc(shortDescriptions[program.slug] || program.summary)}</p><span class="prog-card-arrow">Explore</span></div></div></a>`;
+  return `<a href="${programLink(from, program)}" class="prog-card aus-program-card reveal${delay}"><div class="prog-card-bg"><img loading="lazy" decoding="async" class="archive-plate" src="${program.image}" alt="${esc(program.title)}"></div><div class="prog-card-content"><div class="prog-card-top"><span class="prog-card-tag">${tag}</span><span class="prog-card-num">${String(index + 1).padStart(2, '0')}</span></div><h3 class="prog-card-name">${esc(program.title)}</h3><div class="prog-card-detail"><span class="prog-card-duration">${duration}</span><p class="prog-card-desc">${esc(shortDescriptions[program.slug] || program.summary)}</p><span class="prog-card-arrow">Explore</span></div></div></a>`;
 }
 
 function updateProgramsOverview() {
@@ -313,42 +382,42 @@ function updateProgramsOverview() {
     const bachelorCards = bba.map((program, index) => legacyProgramCard(from, program, index)).join('\n      ');
     const masterCards = mba.map((program, index) => legacyProgramCard(from, program, index)).join('\n      ');
     const bachelorSection = `<!-- BACHELOR'S -->
-<section class="program-section chapter" id="bachelor" data-chapter="02" data-chapter-label="Bachelors">
+<section class="program-section aus-program-section chapter" id="bachelor" data-chapter="02" data-chapter-label="Bachelors">
   <div class="wrap">
     <div class="chapter-label reveal"><span class="num">02</span> Bachelor’s Degree</div>
     <div class="program-section-head reveal d1">
       <h2>Start with a foundation that doesn't need replacing.</h2>
       <p>Three years of applied business education combining management foundations, focused expertise and practical experience.</p>
     </div>
-    <div class="bento">
+    <div class="bento aus-program-grid">
       ${bachelorCards}
     </div>
   </div>
 </section>`;
     const masterSection = `<!-- MASTER'S -->
-<section class="program-section program-section--alt chapter" id="master" data-chapter="03" data-chapter-label="Masters">
+<section class="program-section aus-program-section program-section--alt chapter" id="master" data-chapter="03" data-chapter-label="Masters">
   <div class="wrap">
     <div class="chapter-label reveal"><span class="num">03</span> Master’s Degree</div>
     <div class="program-section-head reveal d1">
       <h2>Already leading? Go deeper.</h2>
       <p>Advanced management study for professionals ready to connect strategy, leadership and applied decision-making.</p>
     </div>
-    <div class="bento">
+    <div class="bento aus-program-grid">
       ${masterCards}
     </div>
   </div>
 </section>`;
     const advancedSections = `<!-- DOCTORATE -->
-<section class="program-section chapter" id="doctorate" data-chapter="04" data-chapter-label="Doctorate">
+<section class="program-section aus-program-section chapter" id="doctorate" data-chapter="04" data-chapter-label="Doctorate">
   <div class="wrap"><div class="chapter-label reveal"><span class="num">04</span> Doctorate</div><div class="program-section-head reveal d1"><h2>The highest level of applied business research.</h2><p>For experienced professionals ready to address complex organizational challenges and contribute new knowledge to management practice.</p></div><div class="doc-grid" style="grid-template-columns:minmax(0,820px);"><a href="${programLink(from, doctorate)}" class="doc-card reveal d2"><div class="doc-card-bg"><img loading="lazy" decoding="async" class="archive-plate" src="${doctorate.image}" alt="${esc(doctorate.title)}"></div><div class="doc-card-content"><span class="doc-card-tag">Doctorate</span><h3>${esc(doctorate.title)}</h3><p>${esc(doctorate.summary)}</p></div></a></div></div>
 </section>
 <!-- FEDERAL DIPLOMA -->
-<section class="program-section program-section--alt chapter" id="diploma" data-chapter="05" data-chapter-label="Federal Diploma">
+<section class="program-section aus-program-section program-section--alt chapter" id="diploma" data-chapter="05" data-chapter-label="Federal Diploma">
   <div class="wrap"><div class="chapter-label reveal"><span class="num">05</span> Swiss Federal Diploma</div><div class="program-section-head reveal d1"><h2>A nationally recognized professional qualification.</h2><p>Advanced business education for experienced professionals seeking formal recognition of their management expertise.</p></div><div class="doc-grid" style="grid-template-columns:minmax(0,820px);"><a href="${programLink(from, diploma)}" class="doc-card reveal d2"><div class="doc-card-bg"><img loading="lazy" decoding="async" class="archive-plate" src="${diploma.image}" alt="${esc(diploma.title)}"></div><div class="doc-card-content"><span class="doc-card-tag">Federal Diploma</span><h3>${esc(diploma.title)}</h3><p>${esc(diploma.summary)}</p></div></a></div></div>
 </section>`;
 
-    html = html.replace(/(?:Twenty-one|Eleven) programs designed around real organizational problems\./g, 'Thirteen programs designed around real organizational problems.');
-    html = html.replace(/<span class="hero-meta">[\s\S]*?<\/span>/, '<span class="hero-meta">13 programs<br>4 levels</span>');
+    html = html.replace(/(?:Twenty-one|Eleven|Thirteen) programs designed around real organizational problems\./g, `${programs.length} programs designed around real organizational problems.`);
+    html = html.replace(/<span class="hero-meta">[\s\S]*?<\/span>/, `<span class="hero-meta">${programs.length} programs<br>4 levels</span>`);
     html = html.replace(/<div class="filter-pills">[\s\S]*?<\/div>\s*<\/div>\s*<\/div>/, `<div class="filter-pills">
       <a href="#bachelor" class="filter-pill is-active" data-filter="bachelor">Bachelors <span>${bba.length}</span></a>
       <a href="#master" class="filter-pill" data-filter="master">Masters <span>${mba.length}</span></a>
@@ -370,12 +439,22 @@ function updateProgramsOverview() {
     html = html.replace(/<div class="aus-popup-benefit"><div class="aus-popup-benefit-icon">&#x2713;<\/div><div class="aus-popup-benefit-text">Dual Degree<span>Swiss \+ American degree<\/span><\/div><\/div>/g, '<div class="aus-popup-benefit"><div class="aus-popup-benefit-icon">&#x2713;</div><div class="aus-popup-benefit-text">Applied Learning<span>Projects and industry experience</span></div></div>');
     html = html.replace(/\s*<a href="programs\.html" class="aus-popup-cta-secondary">Find Your Program<\/a>/g, '');
     html = html.replace(/\s*<div class="accred-logo"><img[^>]+alt="(?:ACBSP|HLC)"[^>]*><\/div>/g, '');
+    const resilientLayout = `<style id="aus-programs-layout-fix">
+.aus-program-section{display:flow-root!important;position:relative!important;clear:both!important;height:auto!important;min-height:0!important;overflow:visible!important}
+.aus-program-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-flow:row!important;grid-auto-rows:260px!important;align-items:stretch!important;gap:clamp(14px,1.6vw,20px)!important;position:relative!important;width:100%!important;height:auto!important;min-height:0!important;overflow:visible!important}
+.aus-program-grid>.aus-program-card{display:block!important;position:relative!important;inset:auto!important;float:none!important;width:auto!important;height:auto!important;min-height:260px!important;margin:0!important;transform-origin:center!important}
+.aus-program-grid>.aus-program-card:nth-child(1){grid-column:span 2!important;grid-row:span 2!important}
+@media(max-width:960px){.aus-program-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:280px!important}.aus-program-grid>.aus-program-card:nth-child(1){grid-column:span 1!important;grid-row:span 1!important}}
+@media(max-width:600px){.aus-program-grid{grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:minmax(260px,auto)!important}.aus-program-grid>.aus-program-card{grid-column:span 1!important;grid-row:span 1!important;min-height:260px!important}}
+</style>`;
+    html = html.replace(/<style id="aus-programs-layout-fix">[\s\S]*?<\/style>/g, '');
+    html = html.replace('</head>', `${resilientLayout}</head>`);
     fs.writeFileSync(file, html, 'utf8');
   }
 }
 
 function updateRestoredTools() {
-  const compareData = programs.map((program) => {
+  const compareData = orderedPrograms.map((program) => {
     const data = toolProgramData(program);
     return {
       name: data.name, level: data.level, url: data.url, duration: data.duration,
@@ -383,8 +462,8 @@ function updateRestoredTools() {
       overview: data.overview, skills: data.skills, curriculum: data.curriculum
     };
   });
-  const finderData = programs.map(finderProfile);
-  const calculatorData = programs.map((program) => {
+  const finderData = orderedPrograms.map(finderProfile);
+  const calculatorData = orderedPrograms.map((program) => {
     const data = toolProgramData(program);
     return {
       id: data.id, name: data.name, level: data.level, degree: data.levelLabel,
@@ -398,7 +477,7 @@ function updateRestoredTools() {
     if (!fs.existsSync(source)) continue;
     let html = fs.readFileSync(source, 'utf8');
     if (relative === 'compare-programs.html' || relative === 'find-programs.html') {
-      html = html.replace(/var programs=\[[\s\S]*?\r?\n  \];\r?\n\r?\n  function populateSelects/, `var programs=${JSON.stringify(compareData, null, 2)};\n\n  function populateSelects`);
+      html = html.replace(/var programs=\[[\s\S]*?\r?\n\s*\];\r?\n\r?\n\s*function populateSelects/, `var programs=${JSON.stringify(compareData, null, 2)};\n\n  function populateSelects`);
     }
     if (relative === 'find-programs.html') {
       html = html.replace(/var programData=\[[\s\S]*?\r?\n\];(?=\r?\n\r?\n\/\* ={20,}\r?\n   STATE)/, `var programData=${JSON.stringify(finderData, null, 2)};`);
@@ -421,7 +500,7 @@ function writeBoth(relative, html) {
   }
 }
 
-function updateExistingNavigation() {
+function updateExistingNavigation(targetFiles = null) {
   const ignored = new Set(['.chrome-backup', '.git', '.visual-check', 'hbs-demo-deploy', 'history', 'node_modules', 'tmp', 'webflow']);
   function walk(directory, output = []) {
     for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
@@ -432,7 +511,7 @@ function updateExistingNavigation() {
     }
     return output;
   }
-  for (const file of walk(root)) {
+  for (const file of targetFiles || walk(root)) {
     const storedRelative = path.relative(root, file).replace(/\\/g, '/');
     const relative = storedRelative.startsWith('dist/') ? storedRelative.slice(5) : storedRelative;
     if (relative === 'worker.html' || relative === 'chatbot.html') continue;
@@ -530,6 +609,7 @@ function updateExistingNavigation() {
     html = html.replace(/\/\* DUAL DEGREE \*\/[\s\S]*?(?=\/\* RANKINGS \*\/)/, '');
     html = html.replace(/Swiss business education with dual degrees, small classes, and 96%\+ graduate employment\./g, 'Swiss business education with small classes, applied learning, and dedicated student support.');
     html = html.replace(/<div class="aus-popup-benefit"><div class="aus-popup-benefit-icon">&#x2713;<\/div><div class="aus-popup-benefit-text">Dual Degree<span>Swiss \+ American degree<\/span><\/div><\/div>/g, '<div class="aus-popup-benefit"><div class="aus-popup-benefit-icon">&#x2713;</div><div class="aus-popup-benefit-text">Applied Learning<span>Projects and industry experience</span></div></div>');
+    html = html.replace(/https:\/\/meetings-eu1\.hubspot\.com\/jonathan-hilton\/advisory-session(?:\?[^"'\s<]*)?/g, 'https://share-eu1.hsforms.com/11syZtqHyQeS44OepgqCVtQfwv24');
     fs.writeFileSync(file, html, 'utf8');
   }
 }
@@ -559,12 +639,16 @@ function updateHomepagePortfolio() {
           <div class="program-media-img" data-img="diploma"><img loading="lazy" decoding="async" class="archive-plate" src="${diploma.image}" alt="Swiss Federal Diploma in Business Administration"><div class="program-media-cap">A Swiss-recognized professional qualification.</div></div>
         </div>
       </div>
-      <p style="margin-top:28px;"><a class="hero-cta" href="programs.html">Explore all programs &rarr;</a></p>
+      <div class="homepage-program-actions"><a class="hero-cta" href="programs.html">Explore all programs &rarr;</a><a class="hero-cta homepage-cta-secondary" href="compare-programs.html">Compare Specializations &rarr;</a></div>
     </div>
   </section>`;
+    const homeStyle = `<style id="current-program-home-style">.homepage-hero-actions,.homepage-program-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.homepage-program-actions{margin-top:28px}.homepage-cta-secondary{background:transparent!important;color:var(--navy)!important;border:1px solid var(--line)!important}.homepage-hero-actions .homepage-cta-secondary{color:#fff!important;border-color:rgba(255,255,255,.55)!important}@media(max-width:640px){.homepage-hero-actions,.homepage-program-actions{align-items:stretch;flex-direction:column}.homepage-hero-actions .hero-cta,.homepage-program-actions .hero-cta{width:100%;justify-content:center;text-align:center}}</style>`;
     html = html.replace(/<section class="chapter" id="academic-portfolio"[\s\S]*?<\/section>/, section);
     html = html.replace(/<section class="catalog chapter" id="programs"[\s\S]*?<\/section>/, section);
     html = html.replace(/<style id="current-program-home-style">[\s\S]*?<\/style>/g, '');
+    html = html.replace('</head>', `${homeStyle}</head>`);
+    html = html.replace(/<div class="homepage-hero-actions">[\s\S]*?<\/div>/, '<a href="contact-us.html" class="hero-cta">Contact Admissions &rarr;</a>');
+    html = html.replace('<a href="contact-us.html" class="hero-cta">Contact Admissions &rarr;</a>', '<div class="homepage-hero-actions"><a href="contact-us.html" class="hero-cta">Contact Admissions &rarr;</a><a href="find-programs.html" class="hero-cta homepage-cta-secondary">Find Your Program &rarr;</a></div>');
     fs.writeFileSync(file, html, 'utf8');
   }
 }
@@ -572,8 +656,12 @@ function updateHomepagePortfolio() {
 updateProgramsOverview();
 for (const program of programs) if (!program.preserveExistingPage) writeBoth(program.source, programPage(program));
 updateRestoredTools();
-updateExistingNavigation();
 updateHomepagePortfolio();
+const generatedProgramFiles = programs
+  .filter((program) => !program.preserveExistingPage)
+  .flatMap((program) => [path.join(root, program.source), path.join(distRoot, program.source)]);
+updateExistingNavigation(generatedProgramFiles);
+if (process.argv.includes('--all-navigation')) updateExistingNavigation();
 console.log(`Built the programs overview and ${programs.length} current pathway pages in source and dist.`);
 
 module.exports = { programs };

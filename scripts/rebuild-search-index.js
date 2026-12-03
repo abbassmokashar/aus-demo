@@ -6,6 +6,7 @@ const { listHtml, repositoryUrl } = require('./rewrite-github-urls');
 
 const root = path.resolve(__dirname, '..');
 const sourceByRoute = new Map(Object.entries(destinations).map(([source, route]) => [route, source]));
+const retiredSearchContent = /abb?ass\s+mokashar|\bcito\b|(?:chief\s+)?information\s*(?:&|and)?\s*technology\s+officer/i;
 
 function decodeText(value) {
   const named = {
@@ -29,6 +30,9 @@ function sourceForRoute(route) {
 
 const landingPageCategories = {
   '/study-in-switzerland': 'Admissions',
+  '/study-in-switzerland-v2': 'Admissions',
+  '/aviation-management': 'Programs',
+  '/aviation-management-specialization': 'Programs',
   '/veterans-study-in-switzerland': 'Admissions'
 };
 
@@ -56,7 +60,7 @@ function searchableText(html) {
   const fragments = [];
   for (const match of body.matchAll(/<(?:h[1-6]|p|li|dt|dd|th|td|figcaption|blockquote)\b[^>]*>([\s\S]*?)<\/(?:h[1-6]|p|li|dt|dd|th|td|figcaption|blockquote)>/gi)) {
     const text = decodeText(match[1]);
-    if (text && !fragments.includes(text)) fragments.push(text);
+    if (text && !retiredSearchContent.test(text) && !fragments.includes(text)) fragments.push(text);
   }
   return fragments.join(' ').replace(/\s+/g, ' ').trim();
 }

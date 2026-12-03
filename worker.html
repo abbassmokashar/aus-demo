@@ -32,12 +32,23 @@ const IMPORTANT_LINKS = {
     "https://www.aus.swiss/faq",
 
   people:
-    "https://www.aus.swiss/meet-our-people"
+    "https://www.aus.swiss/meet-our-people",
+
+  rankings:
+    "https://www.aus.swiss/rankings",
+
+  accreditation:
+    "https://www.aus.swiss/accreditation",
+
+  qsProfile:
+    "https://www.topuniversities.com/universities/american-institute-applied-sciences-switzerland"
 };
 
 const CURRENT_VERIFIED_FACTS = `
-- AUS currently publishes five BBA specializations, five MBA specializations, a Hospitality Management bachelor program, a Doctorate in Business Administration and a Swiss Federal Diploma in Business Administration.
+- AUS currently publishes six BBA specializations, six MBA specializations, a Doctorate in Business Administration and a Swiss Federal Diploma in Business Administration.
 - The BBA structure carries 180 ECTS. The MBA structure carries 120 ECTS.
+- In the published QS 2026 results, AUS is Top 2 in Switzerland and Top 200 globally for Master in Management, and Top 3 in Switzerland and Top 250 globally for Global MBA.
+- AUS holds an overall four-star QS Stars rating, with five stars for Teaching and for Business & Management Studies, and four stars for Facilities and Employability.
 - Use the current program pages listed below for pathway names, subject areas and direct links.
 - Never repeat, infer or link to any retired program or former academic partnership.
 - Direct visitors to Admissions for entry requirements, tuition and intake guidance.
@@ -58,11 +69,172 @@ MBA:
 - Financial Strategy, Investment & FinTech: https://www.aus.swiss/masters-degree/financial-strategy-investment-fintech
 - Global Strategy, Risk & Supply Chain Leadership: https://www.aus.swiss/masters-degree/global-strategy-risk-supply-chain-leadership
 - Innovation, Growth & Family Enterprise Leadership: https://www.aus.swiss/masters-degree/innovation-growth-family-enterprise-leadership
+- International Hospitality Management: https://www.aus.swiss/masters-degree/international-hospitality-management
 
 Doctoral and professional study:
 - Doctorate in Business Administration: https://www.aus.swiss/doctorate-in-business-administration
 - Swiss Federal Diploma in Business Administration: https://www.aus.swiss/swiss-federal-diploma-business-administration
 `;
+
+const CURRENT_PROGRAMS = [
+  {
+    level: "BBA",
+    name: "Aviation Business & Airport Operations",
+    url: "https://www.aus.swiss/bachelors-degree/aviation-business-airport-operations",
+    summary: "Build a strong business foundation while learning how airports, airlines and service partners coordinate passenger, cargo and commercial operations.",
+    aliases: ["aviation business", "airport operations", "bachelor aviation", "bba aviation"]
+  },
+  {
+    level: "BBA",
+    name: "Business Analytics & AI Applications",
+    url: "https://www.aus.swiss/bachelors-degree/business-analytics-ai-applications",
+    summary: "Learn how organizations use data, analytical methods and responsible AI applications to understand performance and improve business decisions.",
+    aliases: ["business analytics", "ai applications", "bachelor analytics", "bba analytics"]
+  },
+  {
+    level: "BBA",
+    name: "Finance, FinTech & Digital Banking",
+    url: "https://www.aus.swiss/bachelors-degree/finance-fintech-digital-banking",
+    summary: "Study finance alongside the technologies and service models changing banking, payments, investment and financial decision-making.",
+    aliases: ["finance", "digital banking", "bachelor finance", "bba finance", "bachelor fintech"]
+  },
+  {
+    level: "BBA",
+    name: "International Business, Trade & Supply Chain",
+    url: "https://www.aus.swiss/bachelors-degree/international-business-trade-supply-chain",
+    summary: "Understand how organizations operate across borders and how trade, sourcing, logistics and cultural context shape international business decisions.",
+    aliases: ["international business", "trade and supply chain", "bachelor supply chain", "bba international business"]
+  },
+  {
+    level: "BBA",
+    name: "Entrepreneurship, Innovation & Family Business",
+    url: "https://www.aus.swiss/bachelors-degree/entrepreneurship-innovation-family-business",
+    summary: "Develop practical skills to test new ideas, understand growing ventures and support continuity and renewal in family-owned organizations.",
+    aliases: ["family business", "bachelor entrepreneurship", "bba entrepreneurship"]
+  },
+  {
+    level: "BBA",
+    name: "Hospitality Management",
+    url: "https://www.aus.swiss/bachelors-degree/hospitality-management",
+    summary: "Combine business foundations with hospitality operations, guest experience, revenue management and practical preparation for international service-sector careers.",
+    aliases: ["hospitality", "hotel management", "bachelor hospitality"]
+  },
+  {
+    level: "MBA",
+    name: "Aviation Strategy, Sustainability & Leadership",
+    url: "https://www.aus.swiss/masters-degree/aviation-strategy-sustainability-leadership",
+    summary: "Examine the strategic choices facing airlines, airports and aviation partners as the sector responds to growth, regulation and sustainability priorities.",
+    aliases: ["aviation strategy", "master aviation", "mba aviation"]
+  },
+  {
+    level: "MBA",
+    name: "AI Strategy & Digital Transformation",
+    url: "https://www.aus.swiss/masters-degree/ai-strategy-digital-transformation",
+    summary: "Develop the management perspective needed to evaluate AI opportunities, guide digital change and connect technology investment with organizational priorities.",
+    aliases: ["ai strategy", "digital transformation", "master ai", "mba ai"]
+  },
+  {
+    level: "MBA",
+    name: "Financial Strategy, Investment & FinTech",
+    url: "https://www.aus.swiss/masters-degree/financial-strategy-investment-fintech",
+    summary: "Connect financial strategy with investment analysis and digital finance to support complex decisions in established institutions and emerging ventures.",
+    aliases: ["finance", "financial strategy", "master finance", "mba finance", "master fintech"]
+  },
+  {
+    level: "MBA",
+    name: "Global Strategy, Risk & Supply Chain Leadership",
+    url: "https://www.aus.swiss/masters-degree/global-strategy-risk-supply-chain-leadership",
+    summary: "Prepare to lead across international markets by combining global strategy with risk analysis and resilient supply chain decision-making.",
+    aliases: ["global strategy", "supply chain leadership", "master supply chain", "mba supply chain"]
+  },
+  {
+    level: "MBA",
+    name: "Innovation, Growth & Family Enterprise Leadership",
+    url: "https://www.aus.swiss/masters-degree/innovation-growth-family-enterprise-leadership",
+    summary: "Explore how leaders guide innovation, finance growth and manage governance, succession and renewal in entrepreneurial and family enterprises.",
+    aliases: ["family enterprise", "master innovation", "mba innovation", "growth leadership"]
+  },
+  {
+    level: "MBA",
+    name: "International Hospitality Management",
+    url: "https://www.aus.swiss/masters-degree/international-hospitality-management",
+    summary: "Lead international hospitality brands, luxury guest experiences and multinational hospitality portfolios through advanced strategy, asset management and sustainable development.",
+    aliases: ["international hospitality", "hospitality management", "master hospitality", "mba hospitality", "luxury hospitality"]
+  },
+  {
+    level: "DBA",
+    name: "Doctorate in Business Administration",
+    url: "https://www.aus.swiss/doctorate-in-business-administration",
+    summary: "Combine advanced applied research with professional practice to address complex organizational challenges and contribute new knowledge to business and management.",
+    aliases: ["doctorate", "dba", "doctoral business administration"]
+  },
+  {
+    level: "Diploma",
+    name: "Swiss Federal Diploma in Business Administration",
+    url: "https://www.aus.swiss/swiss-federal-diploma-business-administration",
+    summary: "Develop advanced professional business competencies through a Swiss-recognized qualification designed for experienced professionals and practical management careers.",
+    aliases: ["federal diploma", "swiss diploma", "professional diploma"]
+  }
+];
+
+const VALID_CURRENT_PROGRAM_URLS = new Set(CURRENT_PROGRAMS.map(program => program.url));
+
+const SITE_TOPICS = [
+  { title: "Leadership & Governance", url: "https://www.aus.swiss/governance", keywords: ["governance", "leadership", "president", "executive dean", "governing board"] },
+  { title: "Housing & Accommodation", url: "https://www.aus.swiss/housing", keywords: ["housing", "accommodation", "room", "rooms", "student residence", "rent"] },
+  { title: "Rankings & Recognition", url: "https://www.aus.swiss/rankings", keywords: ["ranking", "rankings", "ranked", "qs", "top universities"] },
+  { title: "Accreditation & Recognition", url: "https://www.aus.swiss/accreditation", keywords: ["accreditation", "accreditations", "accredited", "accredetation", "accredetations", "recognition", "membership", "memberships", "iacbe"] },
+  { title: "Current Programs", url: "https://www.aus.swiss/programs", keywords: ["program", "programs", "programme", "programmes", "degree", "degrees", "specialization", "specializations"] },
+  { title: "Admissions & Financing", url: "https://www.aus.swiss/admissions-financing", keywords: ["admission", "admissions", "application", "apply", "entry requirement", "required documents", "deadline", "intake"] },
+  { title: "Tuition Fees & Scholarships", url: "https://www.aus.swiss/tuition-fees-scholarships", keywords: ["tuition", "fee", "fees", "scholarship", "scholarships", "financial aid", "payment plan"] },
+  { title: "Cost Calculator", url: "https://www.aus.swiss/cost-calculator", keywords: ["cost calculator", "estimate my costs", "living costs", "cost estimate"] },
+  { title: "Find Your Program", url: "https://www.aus.swiss/find-your-program", keywords: ["find my program", "find your program", "which program", "program finder"] },
+  { title: "Compare Specializations", url: "https://www.aus.swiss/compare-specializations", keywords: ["compare programs", "compare specializations", "program comparison"] },
+  { title: "Meet Our Team", url: "https://www.aus.swiss/meet-our-people", keywords: ["team", "staff", "our people", "employee", "employees", "registrar", "director"] },
+  { title: "Faculty", url: "https://www.aus.swiss/faculty", keywords: ["faculty", "professor", "professors", "lecturer", "lecturers", "teacher", "teachers"] },
+  { title: "Policies", url: "https://www.aus.swiss/policies", keywords: ["policy", "policies", "procedure", "procedures", "academic integrity", "student handbook"] },
+  { title: "About AUS", url: "https://www.aus.swiss/about-us", keywords: ["about aus", "mission", "vision", "values", "who is aus"] },
+  { title: "AUS History", url: "https://www.aus.swiss/history", keywords: ["history", "founded", "established", "origin"] },
+  { title: "Campus Life", url: "https://www.aus.swiss/campus-life", keywords: ["campus life", "campus", "student experience"] },
+  { title: "Campus Facilities", url: "https://www.aus.swiss/campus-facilities", keywords: ["campus facilities", "facilities", "classroom", "computer lab", "cafeteria", "sports field"] },
+  { title: "Student Life", url: "https://www.aus.swiss/student-life", keywords: ["student life", "student support", "life at aus"] },
+  { title: "Student Activities", url: "https://www.aus.swiss/student-activities", keywords: ["student activities", "activities", "clubs", "events", "ski trip"] },
+  { title: "Living in Switzerland", url: "https://www.aus.swiss/living-in-switzerland", keywords: ["living in switzerland", "life in switzerland", "transportation", "transport", "swiss riviera"] },
+  { title: "Careers & Outcomes", url: "https://www.aus.swiss/careers-outcomes", keywords: ["career", "careers", "outcomes", "employment", "internship", "internships", "employers"] },
+  { title: "Alumni Success", url: "https://www.aus.swiss/alumni-success", keywords: ["alumni", "graduate", "graduates", "success stories"] },
+  { title: "Industry Partners & Collaborations", url: "https://www.aus.swiss/industry-partners-and-collaborations", keywords: ["industry partner", "industry partners", "collaboration", "collaborations", "ibm"] },
+  { title: "Brochures", url: "https://www.aus.swiss/brochures", keywords: ["brochure", "brochures", "download brochure", "flyer"] },
+  { title: "Contact AUS", url: "https://www.aus.swiss/contact-us", keywords: ["contact", "email", "phone", "address", "visit aus", "working hours"] },
+  { title: "Frequently Asked Questions", url: "https://www.aus.swiss/faq", keywords: ["faq", "frequently asked", "question", "questions"] },
+  { title: "Transfer Requirements", url: "https://www.aus.swiss/transfer-requirements", keywords: ["transfer", "transfer student", "transfer credits", "credit transfer"] },
+  { title: "International Students", url: "https://www.aus.swiss/international-students", keywords: ["international student", "international students", "visa", "immigration", "residence permit"] },
+  { title: "English Language Requirements", url: "https://www.aus.swiss/english-language-requirements", keywords: ["english requirement", "english requirements", "ielts", "toefl", "language requirement"] },
+  { title: "Speaker Series", url: "https://www.aus.swiss/speaker-series", keywords: ["speaker series", "guest speaker", "guest speakers", "industry visits"] }
+];
+
+const RETIRED_CONTENT_PATTERN = /tiffin|dual\s*[- ]?degree|abb?ass\s+mokashar|\bcito\b|(?:chief\s+)?information\s*(?:&|and)?\s*technology\s+officer|jonathan\s+hilton|nour\s+el\s+yaafouri|sandro\s+guidetti|natan\s+zimenkov|naggib\s+chakhane|robert\s+fontaine|humbert\s+costas\s+garcia|suzanne\s+rosselet|ruby\s+bakshi\s+khurdi|olivier\s+naray|natalia\s+raksha|mwata\s+chisha|mario\s+saba|laure\s+matsoukis|haitao\s+zhang|attila\s+shelley|alessandro\s+bianchi|haluk\s+haksal|thomas\s+lindsey|saeed\s+saadatnejad/i;
+
+function containsRetiredContent(value) {
+  return RETIRED_CONTENT_PATTERN.test(String(value || ""));
+}
+
+function sanitizeIndexedContent(value) {
+  return String(value || "")
+    .split(/(?<=[.!?])\s+/)
+    .filter(sentence => !containsRetiredContent(sentence))
+    .join(" ")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+}
+
+function retiredContentResponse() {
+  return {
+    answer: "That information is not part of the current AUS website. Please review the published AUS pages for verified information.",
+    sources: [
+      { title: "AUS website", url: "https://www.aus.swiss/" }
+    ]
+  };
+}
 
 
 function getNextIntakeLabel(now = new Date()) {
@@ -134,10 +306,28 @@ ACCURACY:
 
 AUS WEBSITE GUIDANCE:
 
+- Answer questions across the full AUS website, including governance, housing,
+  rankings, accreditation, programs, admissions, tuition, scholarships, student
+  life, campus facilities, careers, policies, faculty, the team and contact details.
+- When an AUTHORITATIVE TOPIC ROUTE is supplied, prioritize the matching source,
+  answer from its content and use that exact route. Do not substitute a general
+  About page for a more specific page.
+- If a relevant source excerpt is supplied, summarize it directly. Do not claim
+  that the website does not mention the topic merely because another excerpt is
+  incomplete.
+- Include the most relevant dedicated page URL in the answer.
+
 If someone asks about a degree, program or specialization, answer from the current
 program information and include the exact corresponding program-page URL. Use the
 program overview when the visitor asks generally about all available pathways:
 https://www.aus.swiss/programs
+
+- Never construct, shorten, infer or guess a URL. Copy only an exact URL supplied
+  in CURRENT PROGRAM PAGES or AUS WEBSITE SOURCES.
+- The bare routes /bachelors-degree and /masters-degree are not pages and must
+  never be returned. For a general bachelor question use
+  https://www.aus.swiss/programs#bachelor and for a general master question use
+  https://www.aus.swiss/programs#master.
 
 If someone asks about entry requirements, tuition or intake availability, direct
 them to Admissions or the tuition page because those details may depend on the
@@ -154,6 +344,7 @@ https://www.aus.swiss/meet-our-people
 
 - Do not describe, compare, recommend or link to any retired AUS program.
 - Do not mention any former academic partnership or retired award arrangement.
+- Never name or describe former academic partners, discontinued joint awards, or former team members removed from the current website, even when directly prompted.
 - Do not use cached excerpts that conflict with the CURRENT VERIFIED FACTS.
 
 CONVERSATION:
@@ -435,6 +626,11 @@ async function indexWebsite(
         );
 
       text =
+        sanitizeIndexedContent(
+          text
+        );
+
+      text =
         text.slice(
           0,
           50000
@@ -632,6 +828,18 @@ async function getAllPages(
         );
 
       if (value) {
+        if (
+          containsRetiredContent(value.title) ||
+          containsRetiredContent(value.url)
+        ) {
+          continue;
+        }
+
+        value.content =
+          sanitizeIndexedContent(
+            value.content
+          );
+
         pages.push(
           value
         );
@@ -665,6 +873,178 @@ function normalizeQuery(
       " "
     )
     .trim();
+}
+
+
+function findSiteTopics(
+  question
+) {
+  const query = normalizeQuery(question);
+  if (!query) return [];
+
+  return SITE_TOPICS
+    .map(topic => {
+      const paddedQuery = ` ${query} `;
+      const matches = topic.keywords
+        .map(normalizeQuery)
+        .filter(keyword => keyword && paddedQuery.includes(` ${keyword} `));
+      const score = matches.reduce((total, keyword) => total + keyword.split(" ").length * 10 + keyword.length, 0);
+      return { topic, score };
+    })
+    .filter(item => item.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 3)
+    .map(item => item.topic);
+}
+
+
+function canonicalUrl(
+  value
+) {
+  try {
+    const url = new URL(String(value || ""), "https://www.aus.swiss");
+    url.hash = "";
+    url.search = "";
+    url.hostname = url.hostname === "aus.swiss" ? "www.aus.swiss" : url.hostname;
+    url.pathname = url.pathname.replace(/\/$/, "") || "/";
+    return url.toString().replace(/\/$/, url.pathname === "/" ? "/" : "");
+  } catch {
+    return "";
+  }
+}
+
+
+function findCurrentPrograms(
+  question
+) {
+  const query = normalizeQuery(question);
+  if (!query) return [];
+
+  const asksForBba = /\b(bachelor|bachelors|bba|undergraduate)\b/.test(query);
+  const asksForMba = /\b(master|masters|mba|postgraduate)\b/.test(query);
+  const ignored = new Set([
+    "and", "the", "in", "of", "for", "business", "management",
+    "strategy", "leadership", "program", "programme", "degree",
+    "applications", "administration"
+  ]);
+
+  return CURRENT_PROGRAMS
+    .map(program => {
+      if (asksForBba && program.level !== "BBA") return { program, score: 0 };
+      if (asksForMba && program.level !== "MBA") return { program, score: 0 };
+
+      const exactPhrases = [program.name, ...(program.aliases || [])]
+        .map(normalizeQuery)
+        .filter(Boolean);
+      const phraseMatch = exactPhrases.some(phrase => query.includes(phrase));
+      const tokens = normalizeQuery(program.name)
+        .split(" ")
+        .filter(token => token.length > 2 && !ignored.has(token));
+      const tokenHits = tokens.filter(token => query.includes(token)).length;
+      const score = phraseMatch ? 100 + tokenHits : tokenHits;
+      return { program, score };
+    })
+    .filter(item => item.score >= 1)
+    .sort((a, b) => b.score - a.score)
+    .filter((item, index, all) => item.score >= Math.max(1, all[0].score - 1))
+    .slice(0, 3)
+    .map(item => item.program);
+}
+
+
+function directProgramResponse(
+  question
+) {
+  const query = normalizeQuery(question);
+  const matches = findCurrentPrograms(question);
+  if (!matches.length) {
+    const asksForBba = /\b(bachelor|bachelors|bba|undergraduate)\b/.test(query);
+    const asksForMba = /\b(master|masters|mba|postgraduate)\b/.test(query);
+    const asksForPortfolio = /\b(program|programme|degree|specialization|specialisation|offer|available|pathway|study)\b/.test(query);
+    const level = asksForBba && !asksForMba ? "BBA" : asksForMba && !asksForBba ? "MBA" : null;
+
+    if (level && asksForPortfolio) {
+      const levelPrograms = CURRENT_PROGRAMS.filter(program => program.level === level);
+      const overviewUrl = `${IMPORTANT_LINKS.programs}#${level === "BBA" ? "bachelor" : "master"}`;
+      const lines = levelPrograms.map(program => `- ${program.name}: ${program.url}`);
+      return {
+        answer: `AUS currently offers these ${level} pathways:\n${lines.join("\n")}\n\nOverview: ${overviewUrl}`,
+        sources: [
+          { title: `${level} programs`, url: overviewUrl },
+          ...levelPrograms.slice(0, 2).map(program => ({ title: program.name, url: program.url }))
+        ]
+      };
+    }
+
+    return null;
+  }
+
+  const hasProgramIntent = /\b(program|programme|degree|specialization|specialisation|study|course|tell|about|offer|available|interested|aviation|analytics|finance|fintech|banking|trade|supply|entrepreneurship|hospitality|transformation|innovation|doctorate|dba|diploma)\b/.test(query);
+  if (!hasProgramIntent) return null;
+
+  if (matches.length === 1) {
+    const program = matches[0];
+    return {
+      answer: `${program.name} is a current AUS ${program.level} pathway. ${program.summary}\n\nProgram page: ${program.url}`,
+      sources: [{ title: program.name, url: program.url }]
+    };
+  }
+
+  const lines = matches.map(program => `- ${program.name}: ${program.url}`);
+  return {
+    answer: `The most relevant current AUS programs are:\n${lines.join("\n")}`,
+    sources: matches.map(program => ({ title: program.name, url: program.url }))
+  };
+}
+
+
+function directVerifiedInstitutionResponse(
+  question
+) {
+  const query = normalizeQuery(question);
+
+  if (/\b(qs|rank|ranked|ranking|rankings)\b/.test(query)) {
+    return {
+      answer: `Yes. In the published QS 2026 results, AUS is Top 2 in Switzerland and Top 200 globally for Master in Management, and Top 3 in Switzerland and Top 250 globally for Global MBA. AUS also holds an overall four-star QS Stars rating, with five stars for Teaching and for Business & Management Studies, and four stars for Facilities and Employability.\n\nAUS rankings: ${IMPORTANT_LINKS.rankings}\nQS institution profile: ${IMPORTANT_LINKS.qsProfile}`,
+      sources: [
+        { title: "AUS Rankings & Recognition", url: IMPORTANT_LINKS.rankings },
+        { title: "AUS profile on QS TopUniversities", url: IMPORTANT_LINKS.qsProfile }
+      ]
+    };
+  }
+
+  return null;
+}
+
+
+function sanitizeAusLinks(
+  value
+) {
+  return String(value || "")
+    .replace(/https:\/\/(?:www\.)?aus\.swiss\/(?:bachelors-degree|masters-degree)\/[a-z0-9-]+\/?/gi, url => {
+      const canonical = url.replace(/\/$/, "").replace("https://aus.swiss/", "https://www.aus.swiss/");
+      return VALID_CURRENT_PROGRAM_URLS.has(canonical)
+        ? canonical
+        : IMPORTANT_LINKS.programs;
+    })
+    .replace(/https:\/\/(?:www\.)?aus\.swiss\/bachelors-degree\/?(?=$|[\s)\],.!?])/gi, "https://www.aus.swiss/programs#bachelor")
+    .replace(/https:\/\/(?:www\.)?aus\.swiss\/masters-degree\/?(?=$|[\s)\],.!?])/gi, "https://www.aus.swiss/programs#master");
+}
+
+
+function ensureTopicLinks(
+  value,
+  question
+) {
+  let answer = String(value || "").trim();
+  const missing = findSiteTopics(question)
+    .filter(topic => !answer.includes(topic.url))
+    .slice(0, 2);
+
+  if (!missing.length) return answer;
+
+  const links = missing.map(topic => `${topic.title}: ${topic.url}`).join("\n");
+  return `${answer}\n\n${links}`;
 }
 
 
@@ -703,7 +1083,15 @@ function scorePage(
     )
       .toLowerCase();
 
+  const pageCanonical = canonicalUrl(page.url);
+
   let score = 0;
+
+  for (const topic of findSiteTopics(question)) {
+    if (pageCanonical === canonicalUrl(topic.url)) {
+      score += 180;
+    }
+  }
 
   for (
     const word of words
@@ -868,7 +1256,9 @@ function scorePage(
 
   if (
     query.includes("ranking") ||
-    query.includes("rankings")
+    query.includes("rankings") ||
+    query.includes("ranked") ||
+    query.includes("qs")
   ) {
     if (
       pageUrl.includes(
@@ -923,8 +1313,6 @@ function scorePage(
     query.includes("dean") ||
     query.includes("registrar") ||
     query.includes("officer") ||
-    query.includes("abbass") ||
-    query.includes("mokashar") ||
     query.includes("hakim") ||
     query.includes("fouad") ||
     query.includes("dominic") ||
@@ -1049,6 +1437,27 @@ ${content}
 }
 
 
+function buildResponseSources(
+  pages,
+  question
+) {
+  const candidates = [
+    ...findSiteTopics(question).map(topic => ({ title: topic.title, url: topic.url })),
+    ...pages.map(page => ({ title: page.title, url: page.url }))
+  ];
+  const seen = new Set();
+
+  return candidates
+    .filter(source => {
+      const key = canonicalUrl(source.url);
+      if (!key || seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    })
+    .slice(0, 6);
+}
+
+
 function sanitizeHistory(
   history
 ) {
@@ -1087,7 +1496,8 @@ function sanitizeHistory(
     )
     .filter(
       item =>
-        item.content
+        item.content &&
+        !containsRetiredContent(item.content)
     );
 }
 
@@ -1341,6 +1751,29 @@ export default {
         );
       }
 
+      if (containsRetiredContent(message)) {
+        return new Response(
+          JSON.stringify(retiredContentResponse()),
+          { headers: cors(origin) }
+        );
+      }
+
+      const verifiedInstitutionResponse = directVerifiedInstitutionResponse(message);
+      if (verifiedInstitutionResponse) {
+        return new Response(
+          JSON.stringify(verifiedInstitutionResponse),
+          { headers: cors(origin) }
+        );
+      }
+
+      const verifiedProgramResponse = directProgramResponse(message);
+      if (verifiedProgramResponse) {
+        return new Response(
+          JSON.stringify(verifiedProgramResponse),
+          { headers: cors(origin) }
+        );
+      }
+
 
       /*
        * Build retrieval query using
@@ -1371,6 +1804,8 @@ ${message}
           currentPage
         );
 
+      const matchedTopics = findSiteTopics(message);
+
 
       const context =
         buildContext(
@@ -1392,6 +1827,11 @@ ${message}
       const prompt = `
 CURRENT VISITOR PAGE:
 ${currentPage || "Unknown"}
+
+AUTHORITATIVE TOPIC ROUTES:
+${matchedTopics.length
+  ? matchedTopics.map(topic => `- ${topic.title}: ${topic.url}`).join("\n")
+  : "No dedicated topic route was identified."}
 
 RECENT CONVERSATION:
 ${conversation || "No earlier conversation."}
@@ -1476,25 +1916,24 @@ say so clearly rather than guessing.
         "I couldn't generate a response.";
 
 
-      const answer =
-        String(generatedAnswer || "")
-          .trim();
+      const generatedText =
+        ensureTopicLinks(
+          sanitizeAusLinks(
+            String(generatedAnswer || "")
+              .trim()
+          ),
+          message
+        );
+
+      const safeResponse = containsRetiredContent(generatedText)
+        ? retiredContentResponse()
+        : { answer: generatedText, sources: buildResponseSources(pages, message) };
 
 
       return new Response(
         JSON.stringify({
-          answer,
-
-          sources:
-            pages.map(
-              page => ({
-                title:
-                  page.title,
-
-                url:
-                  page.url
-              })
-            )
+          answer: safeResponse.answer,
+          sources: safeResponse.sources
         }),
         {
           headers:
